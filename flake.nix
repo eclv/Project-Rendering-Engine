@@ -1,5 +1,5 @@
 {
-  description = "A basic flake with OpenGL and SDL2";
+  description = "OpenGL, SDL2 and C++ development setup";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-24.11";
@@ -17,15 +17,19 @@
             with pkgs;
             [
               cmake
+              pkg-config
               gcc
+
               libGL
               glew
-              glm
-	      SDL2
+              SDL2
 
               gdb
-              valgrind
             ];
+
+          shellHook = ''
+            export LSAN_OPTIONS=suppressions=$PWD/suppr.txt
+          '';
         };
       }
     );

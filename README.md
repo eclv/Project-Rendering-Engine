@@ -19,6 +19,11 @@ Generate the build files with `cmake`.
 cmake -B build
 ```
 
+You can also specify the build type `Debug` to enable debug symbols and sanitizers.
+```bash
+cmake -DCMAKE_BUILD_TYPE=Debug -B build
+```
+
 Then build the project.
 ```bash
 cmake --build build
