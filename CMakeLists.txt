@@ -6,6 +6,8 @@ find_package(GLEW REQUIRED)
 find_package(SDL2 REQUIRED)
 
 add_executable(${PROJECT_NAME}
+  src/core/engine.cc
+
   src/main.cc
 )
 
@@ -28,11 +30,11 @@ target_compile_options(${PROJECT_NAME}
 if (CMAKE_BUILD_TYPE STREQUAL "Debug")
   target_compile_options(${PROJECT_NAME}
     PRIVATE
-    -g -fsanitize=address
+    -g -fsanitize=leak
   )
 
   target_link_options(${PROJECT_NAME}
     PRIVATE
-    -fsanitize=address
+    -fsanitize=leak
   )
 endif()
