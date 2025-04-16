@@ -7,6 +7,7 @@ find_package(SDL2 REQUIRED)
 
 add_executable(${PROJECT_NAME}
   src/core/engine.cc
+  src/core/task-scheduler.cc
 
   src/main.cc
 )

@@ -4,6 +4,7 @@
 #include <GL/glew.h>
 
 #include <core/engine.hh>
+#include <core/task-scheduler.hh>
 
 namespace core
 {
@@ -84,18 +85,13 @@ namespace core
   {
     while (true)
     {
-      Uint64 ticks = SDL_GetTicks64();
+      TaskScheduler& taskScheduler = TaskScheduler::instance();
 
-      // TODO: Use a class for managing the tasks to execute (input, update,
-      // render, etc).
-      SDL_Event event;
-      while (SDL_PollEvent(&event))
-      {
-        if (event.type == SDL_QUIT)
-          return;
-      }
+      taskScheduler.execute_tasks();
+      if (taskScheduler.get_should_exit())
+        break;
 
-      Uint64 execution_time = SDL_GetTicks64() - ticks;
+      Uint64 execution_time = taskScheduler.get_execution_time();
       Uint64 remaining_time;
       if (!__builtin_usubl_overflow(frame_time_, execution_time,
                                     &remaining_time))
