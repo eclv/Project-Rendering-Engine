@@ -11,4 +11,9 @@ namespace core
   {
     return context_;
   }
+
+  inline scene::Scene& Engine::get_scene()
+  {
+    return scene_;
+  }
 } // namespace core

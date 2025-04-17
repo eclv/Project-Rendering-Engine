@@ -2,8 +2,12 @@
 
 #include <SDL2/SDL.h>
 
+#include <scene/scene.hh>
+
 namespace core
 {
+  using SceneInitializer = void (*)(scene::Scene&);
+
   class Engine
   {
     // Make it non-copyable.
@@ -25,7 +29,8 @@ namespace core
     /// @param width
     /// @param height
     /// @return `true` if the engine was successfully initialized.
-    bool initialize(const char* title, int width, int height);
+    bool initialize(const char* title, int width, int height,
+                    SceneInitializer init);
 
     /// @brief Start the main loop of the engine.
     void run();
@@ -35,6 +40,7 @@ namespace core
 
     SDL_Window* get_window() const;
     SDL_GLContext get_context() const;
+    scene::Scene& get_scene();
 
   private:
     /// @brief The SDL window and OpenGL context.
@@ -43,6 +49,11 @@ namespace core
 
     /// @brief Frame cap duration in milliseconds (e.g., 16 for ~60 FPS).
     Uint64 frame_time_;
+
+    // TODO: Support multiple scenes by replacing this scene with a list and
+    // handling scene switching.
+    /// @brief The scene to render.
+    scene::Scene scene_;
   };
 
   extern Engine& engine;

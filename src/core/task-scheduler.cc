@@ -30,7 +30,7 @@ namespace core
 
       glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-      // TODO: Render the scene.
+      // FIXME: Render the scene.
 
       SDL_GL_SwapWindow(engine.get_window());
     }

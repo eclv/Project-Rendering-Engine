@@ -1,10 +1,12 @@
 #include <iostream>
+#include <memory>
 #include <stdexcept>
 
 #include <GL/glew.h>
 
 #include <core/engine.hh>
 #include <core/task-scheduler.hh>
+#include <scene/camera.hh>
 
 namespace core
 {
@@ -51,7 +53,8 @@ namespace core
     return engine;
   }
 
-  bool Engine::initialize(const char* title, int width, int height)
+  bool Engine::initialize(const char* title, int width, int height,
+                          SceneInitializer init)
   {
     try
     {
@@ -69,7 +72,8 @@ namespace core
 
       frame_time_ = 16;
 
-      // TODO: Setup the scene.
+      // TODO: Use argc and argv to create the scene.
+      init(scene_);
 
       return true;
     }
