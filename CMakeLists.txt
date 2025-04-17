@@ -15,6 +15,10 @@ add_executable(${PROJECT_NAME}
   src/core/engine.cc
   src/core/task-scheduler.cc
 
+  src/scene/camera.cc
+  src/scene/instance.cc
+  src/scene/scene.cc
+
   src/main.cc
 )
 
