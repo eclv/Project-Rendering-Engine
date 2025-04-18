@@ -1,18 +1,19 @@
 #pragma once
 
 #include <math/matrix4.hh>
-#include <scene/instance.hh>
+#include <scene/object.hh>
 #include <types/transform.hh>
 
 namespace scene
 {
-  class Camera : public Instance
+  class Camera : public Object
   {
   public:
     /// @brief Construct a camera with a given field of view (in degrees).
     ///
     /// @param field_of_view The vertical field of view (FOV), in degrees.
     Camera(float field_of_view);
+    Camera(float field_of_view, Object* subject);
 
     /// @brief Compute the view transformation matrix.
     ///
@@ -30,11 +31,9 @@ namespace scene
     /// @return The projection matrix.
     math::matrix4 compute_projection(int width, int height) const;
 
-    /// @brief The transform (position and rotation) of the camera in the
-    /// scene.
-    types::Transform transform;
-
     /// @brief Vertical field of view of the camera, in degrees.
     float field_of_view;
+
+    Object* subject;
   };
 } // namespace scene

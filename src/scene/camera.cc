@@ -9,21 +9,38 @@ namespace scene
 {
   Camera::Camera(float field_of_view)
     : field_of_view(field_of_view)
+    , subject(nullptr)
+  {}
+
+  Camera::Camera(float field_of_view, Object* subject)
+    : field_of_view(field_of_view)
+    , subject(subject)
   {}
 
   matrix4 Camera::compute_view() const
   {
-    matrix4 tr = matrix4::translate(-transform.get_position());
+    auto position = transform.get_position();
 
-    return transform.get_rotation().toRotationMatrix() * tr;
+    if (subject)
+    {
+      auto up = vector3(0, 1, 0);
+
+      return matrix4::lookAt(position, subject->transform.get_position(), up);
+    }
+    else
+    {
+      matrix4 tr = matrix4::translate(-position);
+
+      return transform.get_rotation().toRotationMatrix() * tr;
+    }
   }
 
   matrix4 Camera::compute_projection(int width, int height) const
   {
     float aspect_ratio = static_cast<float>(width) / static_cast<float>(height);
-  
+
     float fov_y = field_of_view * (M_PI / 180.0f);
-    float near_plane = 1.0f;
+    float near_plane = 0.1f;
     float far_plane = 100.0f;
 
     float top = tan(fov_y * 0.5f) * near_plane;
