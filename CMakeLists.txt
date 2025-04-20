@@ -6,6 +6,7 @@ find_package(GLEW REQUIRED)
 find_package(SDL2 REQUIRED)
 
 add_executable(${PROJECT_NAME}
+  lib/math/color3.cc
   lib/math/matrix4.cc
   lib/math/quaternion.cc
   lib/math/vector3.cc
