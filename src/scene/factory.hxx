@@ -6,4 +6,15 @@ namespace scene
   {
     return new Camera(field_of_view);
   }
+
+  inline Mesh* make_mesh(std::vector<Vertex> vertices,
+                         std::vector<u32> triangles)
+  {
+    return new Mesh(vertices, triangles);
+  }
+
+  inline Cube* make_cube()
+  {
+    return new Cube();
+  }
 } // namespace scene
