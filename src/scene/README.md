@@ -8,6 +8,7 @@ Below is the class hierarchy and their principal members.
     └─ Object
        ├─ Camera
        └─ Mesh
+          └─ Cube
 
 Notes:
 - All scene elements inherit from `Instance`.

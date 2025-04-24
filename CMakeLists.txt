@@ -17,6 +17,7 @@ add_executable(${PROJECT_NAME}
   src/core/task-scheduler.cc
 
   src/scene/camera.cc
+  src/scene/cube.cc
   src/scene/instance.cc
   src/scene/mesh.cc
   src/scene/scene.cc
