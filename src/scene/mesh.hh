@@ -1,7 +1,9 @@
 #pragma once
 
+#include <memory>
 #include <vector>
 
+#include <gfx/fwd.hh>
 #include <math/vector3.hh>
 #include <scene/instance.hh>
 #include <scene/object.hh>
@@ -42,6 +44,9 @@ namespace scene
     u32 get_vbo_id() const;
     u32 get_triangles_ebo_id() const;
     u32 get_edges_ebo_id() const;
+
+    /// @brief The material used to render the mesh.
+    std::shared_ptr<gfx::Material> material = nullptr;
 
   private:
     /// @brief Number of triangles to render.
