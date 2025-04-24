@@ -16,6 +16,10 @@ add_executable(${PROJECT_NAME}
   src/core/engine.cc
   src/core/task-scheduler.cc
 
+  src/gfx/material.cc
+  src/gfx/shader.cc
+  src/gfx/uniform-material.cc
+
   src/scene/camera.cc
   src/scene/cube.cc
   src/scene/instance.cc

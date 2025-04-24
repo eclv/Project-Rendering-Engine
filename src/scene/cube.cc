@@ -52,6 +52,6 @@ namespace scene
     // clang-format on
   } // namespace
 
-  Cube::Cube()
+  Cube::Cube() 
     : Mesh(vertices, triangles) {};
 } // namespace scene

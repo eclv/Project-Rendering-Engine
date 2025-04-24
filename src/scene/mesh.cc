@@ -1,6 +1,9 @@
 #include <GL/glew.h>
 
+#include <gfx/material.hh>
 #include <scene/mesh.hh>
+
+using namespace gfx;
 
 namespace scene
 {
