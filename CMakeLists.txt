@@ -6,6 +6,8 @@ find_package(GLEW REQUIRED)
 find_package(SDL2 REQUIRED)
 
 add_executable(${PROJECT_NAME}
+  lib/math/vector3.cc
+
   src/core/engine.cc
   src/core/task-scheduler.cc
 
@@ -14,6 +16,7 @@ add_executable(${PROJECT_NAME}
 
 include_directories(
   src/
+  lib/
 )
 
 target_link_libraries(${PROJECT_NAME}
