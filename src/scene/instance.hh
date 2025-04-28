@@ -2,6 +2,8 @@
 
 #include <set>
 
+#include <scene/const-visitor.hh>
+
 namespace scene
 {
   class Instance
@@ -19,6 +21,8 @@ namespace scene
     ///
     /// @return A set containing all children instances.
     virtual std::set<Instance*> get_children() const;
+
+    virtual void accept(ConstVisitor& visitor) = 0;
 
   protected:
     Instance* parent_ = nullptr;

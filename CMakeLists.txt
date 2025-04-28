@@ -20,7 +20,10 @@ add_executable(${PROJECT_NAME}
   src/gfx/shader.cc
   src/gfx/uniform-material.cc
 
+  src/render/renderer.cc
+
   src/scene/camera.cc
+  src/scene/const-visitor.cc
   src/scene/cube.cc
   src/scene/instance.cc
   src/scene/mesh.cc

@@ -81,4 +81,9 @@ namespace scene
     glDeleteBuffers(1, &triangles_ebo_id_);
     glDeleteBuffers(1, &edges_ebo_id_);
   }
+
+  void Mesh::accept(ConstVisitor& visitor)
+  {
+    visitor(*this);
+  }
 } // namespace scene

@@ -31,6 +31,8 @@ namespace scene
     /// @return The projection matrix.
     math::matrix4 compute_projection(int width, int height) const;
 
+    void accept(ConstVisitor& visitor) override;
+
     /// @brief Vertical field of view of the camera, in degrees.
     float field_of_view;
 
