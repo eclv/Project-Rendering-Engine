@@ -50,4 +50,9 @@ namespace scene
 
     return matrix4::frustum(left, right, bottom, top, near_plane, far_plane);
   }
+
+  void Camera::accept(ConstVisitor& visitor)
+  {
+    visitor(*this);
+  }
 } // namespace scene

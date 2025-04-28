@@ -2,6 +2,9 @@
 
 #include <core/engine.hh>
 #include <core/task-scheduler.hh>
+#include <render/renderer.hh>
+
+using namespace render;
 
 namespace core
 {
@@ -30,7 +33,8 @@ namespace core
 
       glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-      // FIXME: Render the scene.
+      Renderer renderer;
+      renderer(engine.get_scene());
 
       SDL_GL_SwapWindow(engine.get_window());
     }

@@ -38,6 +38,8 @@ namespace scene
     /// Cleans up GPU resources (VAO, VBO, EBO) allocated during construction.
     virtual ~Mesh();
 
+    void accept(ConstVisitor& visitor) override;
+
     int get_triangles_count() const;
     int get_edges_count() const;
     u32 get_vao_id() const;

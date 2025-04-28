@@ -16,6 +16,8 @@ namespace scene
   class Object : public Instance
   {
   public:
+    void accept(ConstVisitor& visitor) override = 0;
+
     /// @brief The local transformation of this object (position, rotation,
     /// scale).
     types::Transform transform;
