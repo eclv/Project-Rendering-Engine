@@ -7,6 +7,7 @@ find_package(SDL2 REQUIRED)
 
 add_executable(${PROJECT_NAME}
   lib/math/matrix4.cc
+  lib/math/quaternion.cc
   lib/math/vector3.cc
 
   src/core/engine.cc
