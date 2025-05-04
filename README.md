@@ -19,11 +19,6 @@ Generate the build files with `cmake`.
 cmake -B build
 ```
 
-You can also specify the build type `Debug` to enable debug symbols and sanitizers.
-```bash
-cmake -DCMAKE_BUILD_TYPE=Debug -B build
-```
-
 Then build the project.
 ```bash
 cmake --build build
@@ -32,4 +27,11 @@ cmake --build build
 Finally, run the engine.
 ```bash
 ./build/rendering-engine
+```
+
+### Debug
+
+You can also specify the build type `Debug` to enable debug symbols and sanitizers.
+```bash
+cmake -DCMAKE_BUILD_TYPE=Debug -B build
 ```
