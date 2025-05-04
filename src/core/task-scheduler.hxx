@@ -7,8 +7,5 @@ namespace core
     return execution_time_;
   }
 
-  inline bool TaskScheduler::get_should_exit() const
-  {
-    return should_exit_;
-  }
+  inline bool TaskScheduler::get_should_exit() const { return should_exit_; }
 } // namespace core

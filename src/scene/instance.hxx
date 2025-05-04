@@ -2,10 +2,7 @@
 
 namespace scene
 {
-  inline Instance* Instance::get_parent()
-  {
-    return parent_;
-  }
+  inline Instance* Instance::get_parent() { return parent_; }
 
   inline std::set<Instance*> Instance::get_children() const
   {

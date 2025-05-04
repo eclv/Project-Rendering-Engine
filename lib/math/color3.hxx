@@ -2,8 +2,5 @@
 
 namespace math
 {
-  inline const float* color3::data() const
-  {
-    return &r;
-  }
+  inline const float* color3::data() const { return &r; }
 } // namespace math
