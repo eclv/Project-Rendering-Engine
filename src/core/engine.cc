@@ -3,6 +3,9 @@
 #include <stdexcept>
 
 #include <GL/glew.h>
+#include <imgui.h>
+#include <imgui_impl_opengl3.h>
+#include <imgui_impl_sdl2.h>
 
 #include <core/engine.hh>
 #include <core/task-scheduler.hh>
@@ -44,6 +47,18 @@ namespace core
       glEnable(GL_CULL_FACE);
       glCullFace(GL_BACK);
     }
+
+    void int_imgui(SDL_Window* window, SDL_GLContext context)
+    {
+      IMGUI_CHECKVERSION();
+      ImGui::CreateContext();
+      ImGuiIO& io = ImGui::GetIO();
+      io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+      io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;
+
+      ImGui_ImplSDL2_InitForOpenGL(window, context);
+      ImGui_ImplOpenGL3_Init();
+    }
   } // namespace
 
   Engine& Engine::instance()
@@ -69,6 +84,8 @@ namespace core
         throw std::runtime_error(SDL_GetError());
 
       init_gl();
+
+      int_imgui(window_, context_);
 
       frame_time_ = 16;
 
@@ -105,6 +122,10 @@ namespace core
 
   void Engine::shutdown()
   {
+    ImGui_ImplOpenGL3_Shutdown();
+    ImGui_ImplSDL2_Shutdown();
+    ImGui::DestroyContext();
+
     if (window_)
       SDL_DestroyWindow(window_);
 

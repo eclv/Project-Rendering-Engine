@@ -5,6 +5,21 @@ find_package(OpenGL REQUIRED)
 find_package(GLEW REQUIRED)
 find_package(SDL2 REQUIRED)
 
+add_library(imgui SHARED
+  imgui/backends/imgui_impl_sdl2.cpp
+  imgui/backends/imgui_impl_opengl3.cpp
+
+  imgui/imgui_widgets.cpp
+  imgui/imgui_tables.cpp
+  imgui/imgui_draw.cpp
+  imgui/imgui_demo.cpp
+  imgui/imgui.cpp
+)
+
+target_include_directories(imgui PRIVATE
+  imgui/
+)
+
 add_executable(${PROJECT_NAME}
   lib/math/color3.cc
   lib/math/matrix4.cc
@@ -32,31 +47,33 @@ add_executable(${PROJECT_NAME}
   src/main.cc
 )
 
-include_directories(
+target_include_directories(${PROJECT_NAME} SYSTEM PRIVATE
+  imgui/backends/
+  imgui/
+)
+
+target_include_directories(${PROJECT_NAME} PRIVATE
   src/
   lib/
 )
 
-target_link_libraries(${PROJECT_NAME}
-  PUBLIC
+target_link_libraries(${PROJECT_NAME} PUBLIC
   OpenGL::GL
   GLEW::glew
   SDL2::SDL2
+  imgui
 )
 
-target_compile_options(${PROJECT_NAME}
-  PRIVATE
+target_compile_options(${PROJECT_NAME} PRIVATE
   -Wall -Wextra -Wold-style-cast -pedantic -std=c++20
 )
 
 if (CMAKE_BUILD_TYPE STREQUAL "Debug")
-  target_compile_options(${PROJECT_NAME}
-    PRIVATE
+  target_compile_options(${PROJECT_NAME} PRIVATE
     -g -fsanitize=leak
   )
 
-  target_link_options(${PROJECT_NAME}
-    PRIVATE
+  target_link_options(${PROJECT_NAME} PRIVATE
     -fsanitize=leak
   )
 endif()
