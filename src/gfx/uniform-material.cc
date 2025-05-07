@@ -8,13 +8,11 @@ static constexpr auto vertexShaderSource = R"(
 #version 430 core
 layout (location = 0) in vec3 position;
 
-uniform mat4 view;
-uniform mat4 projection;
-uniform mat4 transform;
+uniform mat4 model;
 
 void main()
 {
-  gl_Position = projection * view * transform * vec4(position, 1.0f);
+  gl_Position = model * vec4(position, 1.0f);
 }
 )";
 
@@ -32,33 +30,38 @@ void main()
 
 namespace gfx
 {
+  UniformMaterial::UniformMaterial()
+    : UniformMaterial(color3(1.0f, 1.0f, 1.0f), color3(0.1f, 0.1f, 0.1f))
+  {}
+
   UniformMaterial::UniformMaterial(const color3& baseColor)
+    : UniformMaterial(baseColor, color3(0.1f, 0.1f, 0.1f))
+  {}
+
+  UniformMaterial::UniformMaterial(const color3& baseColor,
+                                   const color3& ambient)
     : Material(
           std::make_shared<Shader>(vertexShaderSource, fragmentShaderSource))
     , baseColor_(baseColor)
+    , ambient_(ambient)
   {}
 
-  void UniformMaterial::apply(const Mesh& mesh, math::matrix4 view,
-                              math::matrix4 projection)
+  void UniformMaterial::apply(const RenderContext& context) const
   {
-    matrix4 transform = mesh.transform.compute_transform_matrix();
-
     glUseProgram(shader_->get_program_id());
 
-    shader_->set_uniform<matrix4>("view", view);
-    shader_->set_uniform<matrix4>("projection", projection);
-    shader_->set_uniform<matrix4>("transform", transform);
+    shader_->set_uniform<matrix4>("model", context.modelMatrix);
     shader_->set_uniform<color3>("baseColor", baseColor_);
 
-    glBindVertexArray(mesh.get_vao_id());
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.get_triangles_ebo_id());
+    glBindVertexArray(context.vao_id);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, context.ebo_id);
 
-    glDrawElements(GL_TRIANGLES, mesh.get_triangles_count(), GL_UNSIGNED_INT,
-                   0);
+    glDrawElements(context.mode, context.elements_count, GL_UNSIGNED_INT, 0);
 
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
     glBindVertexArray(0);
 
     glUseProgram(0);
   }
+
 } // namespace gfx

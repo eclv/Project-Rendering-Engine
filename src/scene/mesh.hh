@@ -48,7 +48,7 @@ namespace scene
     u32 get_edges_ebo_id() const;
 
     /// @brief The material used to render the mesh.
-    std::shared_ptr<gfx::Material> material = nullptr;
+    std::shared_ptr<gfx::Material> material;
 
   private:
     /// @brief Number of triangles to render.

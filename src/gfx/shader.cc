@@ -15,9 +15,9 @@ namespace gfx
     void check_shader(GLuint shader)
     {
       int success;
-      char infoLog[512];
+      char infoLog[512] = {};
       glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
-      if (!success)
+      if (!success && *infoLog)
       {
         glGetShaderInfoLog(shader, 512, NULL, infoLog);
         std::cerr << "Shader compilation failed:\n" << infoLog << "\n";
@@ -27,9 +27,9 @@ namespace gfx
     void check_program(GLuint program)
     {
       int success;
-      char infoLog[512];
+      char infoLog[512] = {};
       glGetProgramiv(program, GL_COMPILE_STATUS, &success);
-      if (!success)
+      if (!success && *infoLog)
       {
         glGetProgramInfoLog(program, 512, NULL, infoLog);
         std::cerr << "Program linking failed:\n" << infoLog << "\n";

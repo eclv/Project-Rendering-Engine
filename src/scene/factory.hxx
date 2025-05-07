@@ -7,6 +7,11 @@ namespace scene
     return new Camera(field_of_view);
   }
 
+  inline Grid* make_grid()
+  {
+    return new Grid();
+  }
+
   inline Mesh* make_mesh(std::vector<Vertex> vertices,
                          std::vector<u32> triangles)
   {

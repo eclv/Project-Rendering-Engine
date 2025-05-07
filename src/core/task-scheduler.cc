@@ -6,6 +6,7 @@
 #include <core/engine.hh>
 #include <core/task-scheduler.hh>
 #include <render/renderer.hh>
+#include <scene/grid.hh>
 
 using namespace render;
 
@@ -32,7 +33,7 @@ namespace core
       return false;
     }
 
-    void render()
+    void render(Renderer& renderer)
     {
       Engine& engine = Engine::instance();
 
@@ -42,7 +43,6 @@ namespace core
       ImGui_ImplSDL2_NewFrame();
       ImGui::NewFrame();
 
-      Renderer renderer;
       renderer(engine.get_scene());
 
       ImGui::Render();
@@ -64,7 +64,7 @@ namespace core
     Uint64 ticks = SDL_GetTicks64();
 
     should_exit_ = process_input();
-    render();
+    render(renderer_);
 
     execution_time_ = SDL_GetTicks64() - ticks;
   }
