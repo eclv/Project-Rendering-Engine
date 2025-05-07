@@ -16,4 +16,5 @@ namespace gfx
   class Material;
   class Shader;
   class UniformMaterial;
+  class GridMaterial;
 } // namespace gfx

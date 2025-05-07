@@ -1,6 +1,7 @@
 #include <GL/glew.h>
 
 #include <gfx/material.hh>
+#include <gfx/uniform-material.hh>
 #include <scene/mesh.hh>
 
 using namespace gfx;
@@ -33,6 +34,7 @@ namespace scene
 
   Mesh::Mesh(std::vector<Vertex> vertices, std::vector<u32> triangles)
     : triangles_count_(triangles.size())
+    , material(std::make_shared<gfx::UniformMaterial>())
   {
     std::vector<u32> edges = build_edges(triangles);
     edges_count_ = edges.size();
@@ -82,8 +84,5 @@ namespace scene
     glDeleteBuffers(1, &edges_ebo_id_);
   }
 
-  void Mesh::accept(ConstVisitor& visitor)
-  {
-    visitor(*this);
-  }
+  void Mesh::accept(ConstVisitor& visitor) { visitor(*this); }
 } // namespace scene

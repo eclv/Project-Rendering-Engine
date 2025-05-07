@@ -15,6 +15,7 @@ namespace scene
 {
   class Camera;
   class Cube;
+  class Grid;
   class Instance;
   class Mesh;
   class Object;

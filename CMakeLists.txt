@@ -40,6 +40,7 @@ add_executable(${PROJECT_NAME}
   src/scene/camera.cc
   src/scene/const-visitor.cc
   src/scene/cube.cc
+  src/scene/grid.cc
   src/scene/instance.cc
   src/scene/mesh.cc
   src/scene/scene.cc

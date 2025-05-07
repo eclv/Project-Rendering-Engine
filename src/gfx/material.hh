@@ -8,13 +8,23 @@
 
 namespace gfx
 {
+  struct RenderContext
+  {
+    GLuint vao_id;
+    GLuint ebo_id;
+    GLsizei elements_count;
+    GLenum mode;
+
+    math::vector3* lightDirections;
+    math::matrix4 modelMatrix;
+  };
+
   class Material
   {
   public:
     Material(std::shared_ptr<gfx::Shader> shader);
 
-    virtual void apply(const scene::Mesh& mesh, math::matrix4 view,
-                       math::matrix4 projection) = 0;
+    virtual void apply(const RenderContext& context) const = 0;
 
   protected:
     std::shared_ptr<Shader> shader_;
