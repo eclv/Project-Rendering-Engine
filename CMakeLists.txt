@@ -32,6 +32,7 @@ add_executable(${PROJECT_NAME}
   src/core/task-scheduler.cc
 
   src/gfx/material.cc
+  src/gfx/phong-material.cc
   src/gfx/shader.cc
   src/gfx/uniform-material.cc
 
@@ -40,8 +41,10 @@ add_executable(${PROJECT_NAME}
   src/scene/camera.cc
   src/scene/const-visitor.cc
   src/scene/cube.cc
+  src/scene/directional-light.cc
   src/scene/grid.cc
   src/scene/instance.cc
+  src/scene/light.cc
   src/scene/mesh.cc
   src/scene/scene.cc
 

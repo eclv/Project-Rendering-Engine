@@ -16,6 +16,7 @@ namespace render
     void operator()(const scene::Grid& grid) override;
 
   private:
+    std::vector<scene::DirectionalLight*> directionalLights_;
     math::matrix4 view_;
     math::matrix4 projection_;
     gfx::Shader* gridShader_;

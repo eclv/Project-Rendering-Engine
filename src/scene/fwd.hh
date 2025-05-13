@@ -15,8 +15,10 @@ namespace scene
 {
   class Camera;
   class Cube;
+  class DirectionalLight;
   class Grid;
   class Instance;
+  class Light;
   class Mesh;
   class Object;
   class Scene;

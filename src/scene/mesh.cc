@@ -1,7 +1,7 @@
 #include <GL/glew.h>
 
 #include <gfx/material.hh>
-#include <gfx/uniform-material.hh>
+#include <gfx/phong-material.hh>
 #include <scene/mesh.hh>
 
 using namespace gfx;
@@ -34,7 +34,7 @@ namespace scene
 
   Mesh::Mesh(std::vector<Vertex> vertices, std::vector<u32> triangles)
     : triangles_count_(triangles.size())
-    , material(std::make_shared<gfx::UniformMaterial>())
+    , material(std::make_shared<gfx::PhongMaterial>())
   {
     std::vector<u32> edges = build_edges(triangles);
     edges_count_ = edges.size();
