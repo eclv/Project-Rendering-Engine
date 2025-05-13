@@ -2,9 +2,11 @@
 
 #include <memory>
 #include <set>
+#include <vector>
 
 #include <scene/camera.hh>
 #include <scene/instance.hh>
+#include <scene/directional-light.hh>
 
 namespace scene
 {
@@ -29,6 +31,8 @@ namespace scene
 
     void set_current_camera(Camera* camera);
     const Camera* get_current_camera() const;
+
+    std::vector<DirectionalLight*> directionalLights;
 
     /// @brief The camera used to render the scene.
   private:

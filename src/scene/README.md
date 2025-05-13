@@ -5,6 +5,8 @@ Below is the class hierarchy and their principal members.
 
     Instance
     ├─ Scene
+    ├─ Light
+    │  └─ DirectionalLight
     └─ Object
        ├─ Camera
        └─ Mesh

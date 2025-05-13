@@ -8,11 +8,13 @@ static constexpr auto vertexShaderSource = R"(
 #version 430 core
 layout (location = 0) in vec3 position;
 
+uniform mat4 projection;
+uniform mat4 view;
 uniform mat4 model;
 
 void main()
 {
-  gl_Position = model * vec4(position, 1.0f);
+  gl_Position = projection * view * model * vec4(position, 1.0f);
 }
 )";
 
@@ -20,38 +22,44 @@ static constexpr auto fragmentShaderSource = R"(
 #version 430 core
 out vec4 fragColor;
 
-uniform vec3 baseColor;
+uniform vec3 color;
 
 void main()
 {
-  fragColor = vec4(baseColor, 1.0f);
+  fragColor = vec4(color, 1.0f);
 }
 )";
 
 namespace gfx
 {
+  namespace
+  {
+    std::shared_ptr<Shader> get_shader()
+    {
+      static auto shader =
+          std::make_shared<Shader>(vertexShaderSource, fragmentShaderSource);
+
+      return shader;
+    }
+  } // namespace
+
   UniformMaterial::UniformMaterial()
-    : UniformMaterial(color3(1.0f, 1.0f, 1.0f), color3(0.1f, 0.1f, 0.1f))
+    : UniformMaterial(color3(1.0f, 1.0f, 1.0f))
   {}
 
   UniformMaterial::UniformMaterial(const color3& baseColor)
-    : UniformMaterial(baseColor, color3(0.1f, 0.1f, 0.1f))
-  {}
-
-  UniformMaterial::UniformMaterial(const color3& baseColor,
-                                   const color3& ambient)
-    : Material(
-          std::make_shared<Shader>(vertexShaderSource, fragmentShaderSource))
+    : Material(get_shader())
     , baseColor_(baseColor)
-    , ambient_(ambient)
   {}
 
   void UniformMaterial::apply(const RenderContext& context) const
   {
     glUseProgram(shader_->get_program_id());
 
-    shader_->set_uniform<matrix4>("model", context.modelMatrix);
-    shader_->set_uniform<color3>("baseColor", baseColor_);
+    shader_->set_uniform("projection", context.projection);
+    shader_->set_uniform("view", context.view);
+    shader_->set_uniform("model", context.model);
+    shader_->set_uniform("color", baseColor_);
 
     glBindVertexArray(context.vao_id);
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, context.ebo_id);

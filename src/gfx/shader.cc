@@ -1,8 +1,8 @@
 #include <iostream>
 
 #include <gfx/shader.hh>
-#include <math/matrix4.hh>
 #include <math/color3.hh>
+#include <math/matrix4.hh>
 #include <types/transform.hh>
 
 using namespace math;
@@ -17,10 +17,12 @@ namespace gfx
       int success;
       char infoLog[512] = {};
       glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
-      if (!success && *infoLog)
+      if (!success)
       {
         glGetShaderInfoLog(shader, 512, NULL, infoLog);
-        std::cerr << "Shader compilation failed:\n" << infoLog << "\n";
+
+        if (*infoLog)
+          std::cerr << "Shader compilation failed:\n" << infoLog << "\n";
       }
     }
 
@@ -29,10 +31,12 @@ namespace gfx
       int success;
       char infoLog[512] = {};
       glGetProgramiv(program, GL_COMPILE_STATUS, &success);
-      if (!success && *infoLog)
+      if (!success)
       {
         glGetProgramInfoLog(program, 512, NULL, infoLog);
-        std::cerr << "Program linking failed:\n" << infoLog << "\n";
+
+        if (*infoLog)
+          std::cerr << "Program linking failed:\n" << infoLog << "\n";
       }
     }
   } // namespace
@@ -62,24 +66,30 @@ namespace gfx
     glDeleteShader(fragmentShader);
   }
 
-  Shader::~Shader()
-  {
-    glDeleteProgram(program_id_);
-  }
+  Shader::~Shader() { glDeleteProgram(program_id_); }
 
-  template <>
-  void Shader::set_uniform<matrix4>(const std::string& name,
-                                    const matrix4& transform) const
+  void Shader::set_uniform(const std::string& name,
+                           const matrix4& transform) const
   {
     auto location = glGetUniformLocation(program_id_, name.data());
     glUniformMatrix4fv(location, 1, GL_FALSE, transform.data());
   }
 
-  template <>
-  void Shader::set_uniform<color3>(const std::string& name,
-                                   const color3& color) const
+  void Shader::set_uniform(const std::string& name, const color3& color) const
   {
     auto location = glGetUniformLocation(program_id_, name.data());
     glUniform3fv(location, 1, color.data());
+  }
+
+  void Shader::set_uniform(const std::string& name, const vector3& vector) const
+  {
+    auto location = glGetUniformLocation(program_id_, name.data());
+    glUniform3fv(location, 1, vector.data());
+  }
+
+  void Shader::set_uniform(const std::string& name, int value) const
+  {
+    auto location = glGetUniformLocation(program_id_, name.data());
+    glUniform1i(location, value);
   }
 } // namespace gfx

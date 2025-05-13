@@ -42,7 +42,7 @@ namespace core
       glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
 
       glEnable(GL_DEPTH_TEST);
-      glDepthFunc(GL_LESS);
+      glDepthFunc(GL_LEQUAL);
 
       glEnable(GL_CULL_FACE);
       glCullFace(GL_BACK);
@@ -87,7 +87,7 @@ namespace core
 
       int_imgui(window_, context_);
 
-      frame_time_ = 16;
+      frame_time_ = 0;
 
       // TODO: Use argc and argv to create the scene.
       init(scene_);

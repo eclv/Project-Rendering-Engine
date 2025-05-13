@@ -11,6 +11,7 @@ namespace scene
 
     virtual void operator()(const Scene& scene);
     virtual void operator()(const Camera& camera);
+    virtual void operator()(const DirectionalLight& directionalLight);
     virtual void operator()(const Grid& grid);
     virtual void operator()(const Mesh& mesh);
   };

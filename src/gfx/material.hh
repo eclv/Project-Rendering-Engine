@@ -1,6 +1,7 @@
 #pragma once
 
 #include <memory>
+#include <vector>
 
 #include <gfx/shader.hh>
 #include <math/matrix4.hh>
@@ -15,8 +16,10 @@ namespace gfx
     GLsizei elements_count;
     GLenum mode;
 
-    math::vector3* lightDirections;
-    math::matrix4 modelMatrix;
+    std::vector<scene::DirectionalLight*> directional_lights;
+    math::matrix4 projection;
+    math::matrix4 view;
+    math::matrix4 model;
   };
 
   class Material
