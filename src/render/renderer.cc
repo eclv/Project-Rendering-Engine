@@ -5,10 +5,10 @@
 #include <gfx/material.hh>
 #include <math/color3.hh>
 #include <render/renderer.hh>
+#include <scene/directional-light.hh>
 #include <scene/grid.hh>
 #include <scene/mesh.hh>
 #include <scene/scene.hh>
-#include <scene/directional-light.hh>
 
 using namespace math;
 using namespace scene;
@@ -53,18 +53,31 @@ namespace render
     {
       auto transform = mesh.transform.compute_transform_matrix();
 
-      // static float x = 0.0f;
-      // static float y = 0.0f;
-      // static float z = 0.0f;
+      // static float qx = 0.0f;
+      // static float qy = 0.0f;
+      // static float qz = 0.0f;
 
-      // ImGui::SliderFloat("X", &x, -180.0f, 180.0f);
-      // ImGui::SliderFloat("Y", &y, -180.0f, 180.0f);
-      // ImGui::SliderFloat("Z", &z, -180.0f, 180.0f);
+      // static float sx = 1.0f;
+      // static float sy = 1.0f;
+      // static float sz = 1.0f;
+
+      // ImGui::Text("Rotation");
+      // ImGui::SliderFloat("X1", &qx, -180.0f, 180.0f);
+      // ImGui::SliderFloat("Y1", &qy, -180.0f, 180.0f);
+      // ImGui::SliderFloat("Z1", &qz, -180.0f, 180.0f);
+
+
+      // ImGui::Text("Scale");
+      // ImGui::SliderFloat("X2", &sx, 0.0f, 4.0f);
+      // ImGui::SliderFloat("Y2", &sy, 0.0f, 4.0f);
+      // ImGui::SliderFloat("Z2", &sz, 0.0f, 4.0f);
 
       // quaternion q = quaternion::fromEulerAngles(
-      //                 y * M_PI / 180.0f, z * M_PI / 180.0f, x * M_PI / 180.0f);
+      //     qy * M_PI / 180.0f, qz * M_PI / 180.0f, qx * M_PI / 180.0f);
 
-      // transform = types::Transform(vector3(), q).compute_transform_matrix();
+      // transform = types::Transform(mesh.transform.get_position(), q,
+      //                              vector3(sx, sy, sz))
+      //                 .compute_transform_matrix();
 
       gfx::RenderContext context;
       context.vao_id = mesh.get_vao_id();
@@ -81,7 +94,8 @@ namespace render
       // context.ebo_id = mesh.get_edges_ebo_id();
       // context.elements_count = mesh.get_edges_count();
       // context.mode = GL_LINES;
-      // context.model = types::Transform(vector3(), q, vector3(1.001f, 1.001f, 1.001f)).compute_transform_matrix();
+      // context.model = types::Transform(vector3(), q,
+      // vector3(1.001f, 1.001f, 1.001f)).compute_transform_matrix();
 
       // static auto mat = gfx::UniformMaterial(color3(0, 0, 0));
 

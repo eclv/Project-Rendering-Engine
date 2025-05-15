@@ -4,16 +4,16 @@ namespace types
 {
   inline math::vector3 Transform::get_position() const
   {
-    return position_;
+    return position;
   }
 
   inline math::quaternion Transform::get_rotation() const
   {
-    return rotation_;
+    return rotation;
   }
 
   inline math::vector3 Transform::get_scale() const
   {
-    return scale_;
+    return scale;
   }
 } // namespace types

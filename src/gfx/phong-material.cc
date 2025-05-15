@@ -1,5 +1,4 @@
 #include <gfx/phong-material.hh>
-
 #include <scene/directional-light.hh>
 
 using namespace math;
@@ -75,6 +74,10 @@ namespace gfx
 
   PhongMaterial::PhongMaterial()
     : PhongMaterial(color3(1.0f, 1.0f, 1.0f), color3(0.25f, 0.25f, 0.25f))
+  {}
+
+  PhongMaterial::PhongMaterial(const math::color3& baseColor)
+    : PhongMaterial(baseColor, color3(0.25f, 0.25f, 0.25f))
   {}
 
   PhongMaterial::PhongMaterial(const color3& baseColor, const color3& ambient)

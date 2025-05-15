@@ -23,10 +23,9 @@ namespace types
     math::quaternion get_rotation() const;
     math::vector3 get_scale() const;
 
-  private:
-    math::vector3 position_;
-    math::quaternion rotation_;
-    math::vector3 scale_;
+    math::vector3 position;
+    math::quaternion rotation;
+    math::vector3 scale;
   };
 } // namespace types
 
