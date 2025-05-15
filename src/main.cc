@@ -1,36 +1,38 @@
 #include <iostream>
 
 #include <core/engine.hh>
+#include <gfx/phong-material.hh>
 #include <math/color3.hh>
-#include <scene/factory.hh>
 #include <scene/directional-light.hh>
+#include <scene/factory.hh>
 
+using namespace math;
 using namespace scene;
 
 void init_scene(Scene& scene)
 {
-  
+  auto red = std::make_shared<gfx::PhongMaterial>(color3(0.7f, 0.2f, 0.2f)); 
+  Cube* c1 = make_cube();
+  c1->transform.position = vector3();
+  c1->material = red;
+  c1->set_parent(&scene);
 
-  Cube* cube = make_cube();
-  cube->set_parent(&scene);
+  // Cube* c2 = make_cube();
+  // c2->transform.position = vector3(0, 1, 1);
+  // c2->set_parent(&scene);
 
   DirectionalLight* dir = new DirectionalLight();
   dir->color = math::color3(1.0f, 1.0f, 0.9f);
   dir->set_parent(&scene);
-
   scene.directionalLights.push_back(dir);
-
-  // Cube* floor = make_cube();
-  // floor->set_parent(&scene);
 
   Grid* grid = make_grid();
   grid->set_parent(&scene);
 
   Camera* camera = make_camera(70);
   camera->set_parent(&scene);
-  camera->transform = types::Transform({1, 1, 3});
-  // camera->subject = cube;
-
+  camera->transform = types::Transform({ 2, 2, 2 });
+  camera->subject = grid;
   scene.set_current_camera(camera);
 }
 
