@@ -2,7 +2,6 @@
 
 #include <scene/camera.hh>
 
-using namespace types;
 using namespace math;
 
 namespace scene
