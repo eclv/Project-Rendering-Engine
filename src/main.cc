@@ -11,9 +11,9 @@ using namespace scene;
 
 void init_scene(Scene& scene)
 {
-  auto red = std::make_shared<gfx::PhongMaterial>(color3(0.7f, 0.2f, 0.2f)); 
+  auto red = std::make_shared<gfx::PhongMaterial>(color3(0.7f, 0.2f, 0.2f));
   Cube* c1 = make_cube();
-  c1->transform.position = vector3();
+  c1->transform = matrix4::identity();
   c1->material = red;
   c1->set_parent(&scene);
 
@@ -27,11 +27,12 @@ void init_scene(Scene& scene)
   scene.directionalLights.push_back(dir);
 
   Grid* grid = make_grid();
+  grid->transform = matrix4::identity();
   grid->set_parent(&scene);
 
   Camera* camera = make_camera(70);
   camera->set_parent(&scene);
-  camera->transform = types::Transform({ 2, 2, 2 });
+  camera->transform = matrix4::lookAt(vector3(2, 2, 2), vector3());
   camera->subject = grid;
   scene.set_current_camera(camera);
 }

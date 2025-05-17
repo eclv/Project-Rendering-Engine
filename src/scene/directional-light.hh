@@ -3,7 +3,7 @@
 #include <math/vector3.hh>
 #include <scene/light.hh>
 
-#include <scene/const-visitor.hh>
+#include <scene/visitor.hh>
 
 namespace scene
 {
@@ -15,7 +15,7 @@ namespace scene
     DirectionalLight(const math::vector3& direction);
     DirectionalLight(const math::color3& color, const math::vector3& direction);
 
-    void accept(ConstVisitor& visitor) override;
+    void accept(Visitor& visitor) override;
 
     math::vector3 direction;
   };

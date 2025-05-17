@@ -84,5 +84,5 @@ namespace scene
     glDeleteBuffers(1, &edges_ebo_id_);
   }
 
-  void Mesh::accept(ConstVisitor& visitor) { visitor(*this); }
+  void Mesh::accept(Visitor& visitor) { visitor(*this); }
 } // namespace scene

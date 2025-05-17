@@ -107,5 +107,5 @@ namespace scene
     glDeleteBuffers(1, &ebo_id_);
   }
 
-  void Grid::accept(ConstVisitor& visitor) { visitor(*this); }
+  void Grid::accept(Visitor& visitor) { visitor(*this); }
 } // namespace scene

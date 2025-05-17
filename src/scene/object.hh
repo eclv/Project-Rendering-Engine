@@ -1,25 +1,17 @@
 #pragma once
 
 #include <scene/instance.hh>
-#include <types/transform.hh>
+#include <math/matrix4.hh>
 
 namespace scene
 {
-  /// @brief A generic scene object with a transform.
-  ///
-  /// This class represents a basic object in the scene graph that
-  /// holds a transform, allowing it to be positioned, rotated and scaled
-  /// in the world. It does not have any specific rendering logic or geometry.
-  ///
-  /// It serves as a convenient base for logical or visual objects that only
-  /// need a spatial presence in the scene.
   class Object : public Instance
   {
   public:
-    void accept(ConstVisitor& visitor) override = 0;
+    void accept(Visitor& visitor) override = 0;
 
-    /// @brief The local transformation of this object (position, rotation,
-    /// scale).
-    types::Transform transform;
+    void set_parent(Instance* parent) override;
+
+    math::matrix4 transform;
   };
 } // namespace scene

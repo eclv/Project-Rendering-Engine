@@ -13,8 +13,7 @@ namespace math
     matrix4(const float data[16]);
 
     static matrix4 identity();
-    static matrix4 lookAt(const vector3& eye, const vector3& target,
-                          const vector3& up);
+    static matrix4 lookAt(const vector3& eye, const vector3& target);
     static matrix4 frustum(float l, float r, float b, float t, float n,
                            float f);
     static matrix4 translate(const vector3& vec);
