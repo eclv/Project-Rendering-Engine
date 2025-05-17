@@ -25,10 +25,10 @@ namespace math
     return matrix4(data);
   }
 
-  matrix4 matrix4::lookAt(const vector3& eye, const vector3& target,
-                          const vector3& up)
+  matrix4 matrix4::lookAt(const vector3& eye, const vector3& target)
   {
     vector3 f = (target - eye).normalize();
+    vector3 up = f.y == 1.0f ? vector3(0, 0, 1) : vector3(0, 1, 0);
 
     vector3 s = -up.cross(f).normalize();
     vector3 u = s.cross(f);

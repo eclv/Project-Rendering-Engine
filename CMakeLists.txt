@@ -39,14 +39,15 @@ add_executable(${PROJECT_NAME}
   src/render/renderer.cc
 
   src/scene/camera.cc
-  src/scene/const-visitor.cc
   src/scene/cube.cc
   src/scene/directional-light.cc
   src/scene/grid.cc
   src/scene/instance.cc
   src/scene/light.cc
   src/scene/mesh.cc
+  src/scene/object.cc
   src/scene/scene.cc
+  src/scene/visitor.cc
 
   src/main.cc
 )

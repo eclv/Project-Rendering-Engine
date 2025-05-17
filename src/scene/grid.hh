@@ -13,7 +13,7 @@ namespace scene
     Grid();
     ~Grid();
 
-    void accept(ConstVisitor& visitor) override;
+    void accept(Visitor& visitor) override;
 
     GLuint get_vao_id() const;
     GLuint get_vbo_id() const;

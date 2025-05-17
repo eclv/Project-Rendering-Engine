@@ -2,18 +2,18 @@
 
 #include <gfx/shader.hh>
 #include <math/matrix4.hh>
-#include <scene/const-visitor.hh>
+#include <scene/visitor.hh>
 
 namespace render
 {
-  class Renderer : public scene::ConstVisitor
+  class Renderer : public scene::Visitor
   {
   public:
-    using ConstVisitor::operator();
+    using Visitor::operator();
 
-    void operator()(const scene::Scene& scene) override;
-    void operator()(const scene::Mesh& mesh) override;
-    void operator()(const scene::Grid& grid) override;
+    void operator()(scene::Scene& scene) override;
+    void operator()(scene::Mesh& mesh) override;
+    void operator()(scene::Grid& grid) override;
 
   private:
     std::vector<scene::DirectionalLight*> directionalLights_;

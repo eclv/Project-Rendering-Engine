@@ -2,7 +2,7 @@
 
 #include <set>
 
-#include <scene/const-visitor.hh>
+#include <scene/visitor.hh>
 
 namespace scene
 {
@@ -11,18 +11,13 @@ namespace scene
   public:
     virtual ~Instance();
 
-    /// @brief Set the parent of this instance.
     virtual void set_parent(Instance* parent);
 
-    /// @brief Get the parent of this instance.
     virtual Instance* get_parent();
 
-    /// @brief Get all children of this instance.
-    ///
-    /// @return A set containing all children instances.
     virtual std::set<Instance*> get_children() const;
 
-    virtual void accept(ConstVisitor& visitor) = 0;
+    virtual void accept(Visitor& visitor) = 0;
 
   protected:
     Instance* parent_ = nullptr;

@@ -21,5 +21,5 @@ namespace scene
     , direction(direction)
   {}
 
-  void DirectionalLight::accept(ConstVisitor& visitor) { visitor(*this); }
+  void DirectionalLight::accept(Visitor& visitor) { visitor(*this); }
 } // namespace scene

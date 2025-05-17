@@ -2,7 +2,7 @@
 
 namespace scene
 {
-  void Scene::accept(ConstVisitor& visitor)
+  void Scene::accept(Visitor& visitor)
   {
     visitor(*this);
   }
