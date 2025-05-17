@@ -2,7 +2,6 @@
 
 #include <math/matrix4.hh>
 #include <scene/object.hh>
-#include <types/transform.hh>
 
 namespace scene
 {

@@ -7,7 +7,6 @@
 #include <math/vector3.hh>
 #include <scene/instance.hh>
 #include <scene/object.hh>
-#include <types/transform.hh>
 
 namespace scene
 {

@@ -3,10 +3,8 @@
 #include <gfx/shader.hh>
 #include <math/color3.hh>
 #include <math/matrix4.hh>
-#include <types/transform.hh>
 
 using namespace math;
-using namespace types;
 
 namespace gfx
 {
