@@ -70,7 +70,7 @@ namespace gfx
                            const matrix4& transform) const
   {
     auto location = glGetUniformLocation(program_id_, name.data());
-    glUniformMatrix4fv(location, 1, GL_FALSE, transform.data());
+    glUniformMatrix4fv(location, 1, GL_TRUE, transform.data());
   }
 
   void Shader::set_uniform(const std::string& name, const color3& color) const

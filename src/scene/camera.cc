@@ -16,6 +16,11 @@ namespace scene
     , subject(subject)
   {}
 
+  math::matrix4 Camera::compute_view() const
+  {
+    return transform.get_matrix();
+  }
+
   matrix4 Camera::compute_projection(int width, int height) const
   {
     float aspect_ratio = static_cast<float>(width) / static_cast<float>(height);

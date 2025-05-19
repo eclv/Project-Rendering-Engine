@@ -17,7 +17,7 @@ namespace math
 
   vector3 vector3::normalize() const
   {
-    return *this / magnitude();
+    return (*this) / magnitude();
   }
 
   vector3 vector3::cross(const vector3& vec) const

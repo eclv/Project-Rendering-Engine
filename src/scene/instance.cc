@@ -16,6 +16,8 @@ namespace scene
       parent_->children_.erase(this);
 
     parent_ = instance;
-    parent_->children_.emplace(this);
+
+    if (parent_)
+      parent_->children_.emplace(this);
   }
 } // namespace scene
