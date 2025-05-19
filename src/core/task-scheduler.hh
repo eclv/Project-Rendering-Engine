@@ -36,8 +36,6 @@ namespace core
     /// @brief Flag indicating whether the engine should exit.
     ///        Set by one of the scheduled tasks (e.g., input).
     bool should_exit_;
-
-    render::Renderer renderer_;
   };
 } // namespace core
 

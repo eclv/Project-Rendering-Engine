@@ -11,6 +11,8 @@ namespace render
   public:
     using Visitor::operator();
 
+    Renderer(scene::Camera& camera);
+
     void operator()(scene::Scene& scene) override;
     void operator()(scene::Mesh& mesh) override;
     void operator()(scene::Grid& grid) override;

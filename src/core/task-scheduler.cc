@@ -4,6 +4,7 @@
 #include <imgui_impl_sdl2.h>
 
 #include <core/engine.hh>
+#include <core/input.hh>
 #include <core/task-scheduler.hh>
 #include <render/renderer.hh>
 #include <scene/grid.hh>
@@ -24,16 +25,20 @@ namespace core
       {
         if (event.type == SDL_QUIT)
           return true;
+        else if (event.type == SDL_KEYDOWN || event.type == SDL_KEYUP)
+        {
+          if (event.key.keysym.sym >= 'a' && event.key.keysym.sym <= 'z')
+            input.key_status[event.key.keysym.sym - 97] =
+                event.key.state == SDL_PRESSED;
+        }
 
         ImGui_ImplSDL2_ProcessEvent(&event);
-
-        // TODO: Process the input.
       }
 
       return false;
     }
 
-    void render(Renderer& renderer)
+    void render()
     {
       Engine& engine = Engine::instance();
 
@@ -43,7 +48,13 @@ namespace core
       ImGui_ImplSDL2_NewFrame();
       ImGui::NewFrame();
 
-      renderer(engine.get_scene());
+      scene::Camera* camera = engine.get_scene().current_camera;
+
+      if (camera)
+      {
+        Renderer renderer(*camera);
+        renderer(engine.get_scene());
+      }
 
       ImGui::Render();
       ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
@@ -61,11 +72,7 @@ namespace core
 
   void TaskScheduler::execute_tasks()
   {
-    Uint64 ticks = SDL_GetTicks64();
-
     should_exit_ = process_input();
-    render(renderer_);
-
-    execution_time_ = SDL_GetTicks64() - ticks;
+    render();
   }
 } // namespace core

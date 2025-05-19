@@ -28,6 +28,7 @@ add_executable(${PROJECT_NAME}
   lib/types/transform.cc
 
   src/core/engine.cc
+  src/core/input.cc
   src/core/task-scheduler.cc
 
   src/gfx/material.cc

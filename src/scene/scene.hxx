@@ -9,11 +9,11 @@ namespace scene
 
   inline void Scene::set_current_camera(Camera* camera)
   {
-    current_camera_ = camera;
+    current_camera = camera;
   }
 
   inline const Camera* Scene::get_current_camera() const
   {
-    return current_camera_;
+    return current_camera;
   }
 } // namespace scene

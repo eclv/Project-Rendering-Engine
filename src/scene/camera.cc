@@ -18,7 +18,7 @@ namespace scene
 
   math::matrix4 Camera::compute_view() const
   {
-    return transform.get_matrix();
+    return transform.get_matrix().invert();
   }
 
   matrix4 Camera::compute_projection(int width, int height) const

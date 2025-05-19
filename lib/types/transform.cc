@@ -94,16 +94,16 @@ namespace types
 
   vector3 Transform::get_look_vector() const
   {
-    return -vector3(matrix[2][0], matrix[2][1], matrix[2][2]);
+    return -vector3(matrix[0][2], matrix[1][2], matrix[2][2]);
   }
 
   vector3 Transform::get_up_vector() const
   {
-    return vector3(matrix[1][0], matrix[1][1], matrix[1][2]);
+    return vector3(matrix[0][1], matrix[1][1], matrix[2][1]);
   }
 
   vector3 Transform::get_right_vector() const
   {
-    return vector3(matrix[0][0], matrix[0][1], matrix[0][2]);
+    return vector3(matrix[0][0], matrix[1][0], matrix[2][0]);
   }
 } // namespace types

@@ -35,8 +35,7 @@ namespace scene
     std::vector<DirectionalLight*> directionalLights;
 
     /// @brief The camera used to render the scene.
-  private:
-    Camera* current_camera_ = nullptr;
+    Camera* current_camera = nullptr;
   };
 } // namespace scene
 

@@ -2,6 +2,7 @@
 
 #include <imgui.h>
 
+#include <core/input.hh>
 #include <gfx/material.hh>
 #include <math/color3.hh>
 #include <render/renderer.hh>
@@ -15,18 +16,37 @@ using namespace scene;
 
 namespace render
 {
+  Renderer::Renderer(scene::Camera& camera)
+  {
+    view_ = camera.compute_view();
+    projection_ = camera.compute_projection(800, 600);
+
+    float dt = core::input.get_delta_time();
+
+    auto look = camera.transform.get_look_vector();
+    auto up = camera.transform.get_up_vector();
+    auto right = camera.transform.get_right_vector();
+    int speed = 2;
+
+    if (core::input.get_key(core::Input::KeyCode::Z))
+      camera.transform += look * speed * dt;
+    if (core::input.get_key(core::Input::KeyCode::Q))
+      camera.transform += -right * speed * dt;
+    if (core::input.get_key(core::Input::KeyCode::S))
+      camera.transform += -look * speed * dt;
+    if (core::input.get_key(core::Input::KeyCode::D))
+      camera.transform += right * speed * dt;
+    if (core::input.get_key(core::Input::KeyCode::A))
+      camera.transform += -up * speed * dt;
+    if (core::input.get_key(core::Input::KeyCode::E))
+      camera.transform += up * speed * dt;
+  }
+
   void Renderer::operator()(scene::Scene& scene)
   {
-    auto camera = scene.get_current_camera();
+    directionalLights_ = scene.directionalLights;
 
-    if (camera)
-    {
-      view_ = camera->compute_view();
-      projection_ = camera->compute_projection(800, 600);
-      directionalLights_ = scene.directionalLights;
-
-      Visitor::operator()(scene);
-    }
+    Visitor::operator()(scene);
   }
 
   void Renderer::operator()(scene::Grid& grid)
@@ -51,27 +71,30 @@ namespace render
   {
     if (mesh.material)
     {
-      // static int b = 0;
+      static int b = 0;
 
-      // static vector3 dir;
+      static vector3 dir;
 
-      // if (b == 0)
-      // {
-      //   auto rot = matrix4::rotate(1.0f * M_PI / 180.0f, vector3(0, 1, 0));
-      //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
-      // }
-      // else if (b == 1)
-      // {
-      //   auto rot = matrix4::rotate(1.0f * M_PI / 180.0f, vector3(1, 0, 0));
-      //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
-      // }
-      // else
-      // {
-      //   auto rot = matrix4::rotate(-1.0f * M_PI / 180.0f, vector3(0, 1, 0));
-      //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
-      // }
+      if (b == 0)
+      {
+        auto rot = matrix4::rotate(1.0f * M_PI / 180.0f, vector3(0, 1, 0));
 
-      // b = (b + 1) % 3;
+        mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+        // mesh.transform += mesh.transform.get_right_vector() *
+        // 0.01f;//vector3(0.01f, 0, 0);
+      }
+      else if (b == 1)
+      {
+        auto rot = matrix4::rotate(1.0f * M_PI / 180.0f, vector3(1, 0, 0));
+        mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+      }
+      else
+      {
+        auto rot = matrix4::rotate(-1.0f * M_PI / 180.0f, vector3(0, 1, 0));
+        mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+      }
+
+      b = (b + 1) % 3;
 
       gfx::RenderContext context;
       context.vao_id = mesh.get_vao_id();

@@ -8,6 +8,7 @@
 #include <imgui_impl_sdl2.h>
 
 #include <core/engine.hh>
+#include <core/input.hh>
 #include <core/task-scheduler.hh>
 #include <scene/camera.hh>
 
@@ -104,19 +105,26 @@ namespace core
 
   void Engine::run()
   {
+    TaskScheduler& taskScheduler = TaskScheduler::instance();
+
     while (true)
     {
-      TaskScheduler& taskScheduler = TaskScheduler::instance();
+      Uint64 ticks = SDL_GetTicks64();
 
       taskScheduler.execute_tasks();
       if (taskScheduler.get_should_exit())
         break;
 
-      Uint64 execution_time = taskScheduler.get_execution_time();
+      Uint64 execution_time = SDL_GetTicks64() - ticks;
       Uint64 remaining_time;
       if (!__builtin_usubl_overflow(frame_time_, execution_time,
                                     &remaining_time))
+      {
+        execution_time += remaining_time;
         SDL_Delay(remaining_time);
+      }
+
+      input.delta_time = static_cast<float>(execution_time) / 1000.0f;
     }
   }
 
