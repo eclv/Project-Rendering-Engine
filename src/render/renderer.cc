@@ -21,7 +21,7 @@ namespace render
 
     if (camera)
     {
-      view_ = camera->transform;
+      view_ = camera->compute_view();
       projection_ = camera->compute_projection(800, 600);
       directionalLights_ = scene.directionalLights;
 
@@ -40,7 +40,7 @@ namespace render
     context.mode = GL_LINES;
     context.projection = projection_;
     context.view = view_;
-    context.model = transform;
+    context.model = transform.get_matrix();
 
     grid.get_material().apply(context);
 
@@ -51,6 +51,28 @@ namespace render
   {
     if (mesh.material)
     {
+      // static int b = 0;
+
+      // static vector3 dir;
+
+      // if (b == 0)
+      // {
+      //   auto rot = matrix4::rotate(1.0f * M_PI / 180.0f, vector3(0, 1, 0));
+      //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+      // }
+      // else if (b == 1)
+      // {
+      //   auto rot = matrix4::rotate(1.0f * M_PI / 180.0f, vector3(1, 0, 0));
+      //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+      // }
+      // else
+      // {
+      //   auto rot = matrix4::rotate(-1.0f * M_PI / 180.0f, vector3(0, 1, 0));
+      //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+      // }
+
+      // b = (b + 1) % 3;
+
       gfx::RenderContext context;
       context.vao_id = mesh.get_vao_id();
       context.ebo_id = mesh.get_triangles_ebo_id();
@@ -58,7 +80,7 @@ namespace render
       context.mode = GL_TRIANGLES;
       context.projection = projection_;
       context.view = view_;
-      context.model = mesh.transform;
+      context.model = mesh.transform.get_matrix();
       context.directional_lights = directionalLights_;
 
       mesh.material->apply(context);
@@ -66,15 +88,14 @@ namespace render
       // context.ebo_id = mesh.get_edges_ebo_id();
       // context.elements_count = mesh.get_edges_count();
       // context.mode = GL_LINES;
-      // context.model = mesh.transform;
+      // context.model = mesh.transform.get_matrix();
 
       // static auto mat = gfx::UniformMaterial(color3(0, 0, 0));
+      // static bool wireframe = false;
 
-      // static bool b = false;
+      // ImGui::Checkbox("Wireframe", &wireframe);
 
-      // ImGui::Checkbox("Wireframe", &b);
-
-      // if (b)
+      // if (wireframe)
       //   mat.apply(context);
     }
 

@@ -1,7 +1,7 @@
 #pragma once
 
 #include <scene/instance.hh>
-#include <math/matrix4.hh>
+#include <types/transform.hh>
 
 namespace scene
 {
@@ -12,6 +12,6 @@ namespace scene
 
     void set_parent(Instance* parent) override;
 
-    math::matrix4 transform;
+    types::Transform transform;
   };
 } // namespace scene

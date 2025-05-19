@@ -25,6 +25,8 @@ add_executable(${PROJECT_NAME}
   lib/math/matrix4.cc
   lib/math/vector3.cc
 
+  lib/types/transform.cc
+
   src/core/engine.cc
   src/core/task-scheduler.cc
 

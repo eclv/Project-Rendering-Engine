@@ -22,6 +22,13 @@ namespace math
     matrix4 operator*(const matrix4& mat) const;
     matrix4 operator*(float val) const;
 
+    const float* operator[](int i) const;
+    float* operator[](int i);
+
+    matrix4 invert() const;
+    bool isInvertible() const;
+    float determinant() const;
+
     const float* data() const;
 
   private:
