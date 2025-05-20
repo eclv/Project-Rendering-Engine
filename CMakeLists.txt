@@ -30,6 +30,7 @@ add_executable(${PROJECT_NAME}
   src/core/engine.cc
   src/core/input.cc
   src/core/task-scheduler.cc
+  src/core/update-visitor.cc
 
   src/gfx/material.cc
   src/gfx/phong-material.cc

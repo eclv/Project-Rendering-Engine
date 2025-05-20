@@ -62,9 +62,9 @@ void init_scene(Scene& scene)
   core::TaskScheduler& task = core::TaskScheduler::instance();
 
   task.add_frame(camera1);
-  task.add_frame(camera2);
-  task.add_frame(camera3);
-  task.add_frame(camera4);
+  // task.add_frame(camera2);
+  // task.add_frame(camera3);
+  // task.add_frame(camera4);
 }
 
 int main(void)

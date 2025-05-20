@@ -11,6 +11,7 @@
 #include <render/renderer.hh>
 #include <scene/grid.hh>
 #include <scene/pretty-printer.hh>
+#include <core/update-visitor.hh>
 
 using namespace render;
 
@@ -50,6 +51,14 @@ namespace core
       }
 
       return false;
+    }
+
+    void update()
+    {
+      Engine& engine = Engine::instance();
+
+      UpdateVisitor updateVisitor;
+      updateVisitor(engine.get_scene());
     }
 
     void render(std::vector<Frame> frames)
@@ -157,6 +166,7 @@ namespace core
   void TaskScheduler::execute_tasks()
   {
     should_exit_ = process_input();
+    update();
     render(frames_);
   }
 

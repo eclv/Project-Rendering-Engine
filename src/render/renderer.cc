@@ -21,53 +21,6 @@ namespace render
 {
   Renderer::Renderer(scene::Camera& camera, int width, int height)
   {
-    if (camera.enable_input)
-    {
-      float dt = core::input.get_delta_time();
-
-      auto look = camera.transform.get_look_vector();
-      auto up = camera.transform.get_up_vector();
-      auto right = camera.transform.get_right_vector();
-      int speed = 2;
-
-      if (core::input.get_key(core::Input::KeyCode::Z))
-        camera.transform += look * speed * dt;
-      if (core::input.get_key(core::Input::KeyCode::Q))
-        camera.transform += -right * speed * dt;
-      if (core::input.get_key(core::Input::KeyCode::S))
-        camera.transform += -look * speed * dt;
-      if (core::input.get_key(core::Input::KeyCode::D))
-        camera.transform += right * speed * dt;
-      if (core::input.get_key(core::Input::KeyCode::A))
-        camera.transform += -up * speed * dt;
-      if (core::input.get_key(core::Input::KeyCode::E))
-        camera.transform += up * speed * dt;
-      if (core::input.get_key(core::Input::KeyCode::Mouse1))
-        core::input.lock_mouse();
-      else
-        core::input.unlock_mouse();
-
-      if (core::input.mouse_locked)
-      {
-        camera.transform = Transform(
-            camera.transform.get_position()
-                + camera.transform.get_right_vector()
-                    * (std::clamp(core::input.mouse_motion.x, -100.0f, 100.0f) / 1000.0f)
-            // + camera.transform.get_up_vector()
-            // * (core::input.mouse_motion.y / 1000.0f)
-            ,
-            camera.transform.get_position()
-                + camera.transform.get_look_vector() * 3);
-        // std::cout << core::input.mouse_motion << "\n";
-      }
-    }
-
-    if (camera.subject)
-    {
-      camera.transform = Transform(camera.transform.get_position(),
-                                   camera.subject->transform.get_position());
-    }
-
     view_ = camera.compute_view();
     projection_ = camera.compute_projection(width, height);
   }
@@ -101,35 +54,6 @@ namespace render
   {
     if (mesh.material)
     {
-      float dt = core::input.get_delta_time();
-
-      static int b = 0;
-
-      static vector3 dir;
-
-      if (b == 0)
-      {
-        auto rot =
-            matrix4::rotate(60.0f * dt * M_PI / 180.0f, vector3(0, 1, 0));
-
-        mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
-        // mesh.transform += mesh.transform.get_look_vector() * 0.01f;
-      }
-      else if (b == 1)
-      {
-        auto rot =
-            matrix4::rotate(60.0f * dt * M_PI / 180.0f, vector3(1, 0, 0));
-        mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
-      }
-      else
-      {
-        auto rot =
-            matrix4::rotate(-60.0f * dt * M_PI / 180.0f, vector3(0, 1, 0));
-        mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
-      }
-
-      b = (b + 1) % 3;
-
       gfx::RenderContext context;
       context.vao_id = mesh.get_vao_id();
       context.ebo_id = mesh.get_triangles_ebo_id();
