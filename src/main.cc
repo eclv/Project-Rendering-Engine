@@ -39,28 +39,35 @@ void init_scene(Scene& scene)
   grid->transform = types::Transform(matrix4::translate(vector3(0, 0, 0)));
   grid->set_parent(&scene);
 
-  Camera* camera = make_camera(70);
-  camera->transform = types::Transform(vector3(2, 2, 2), vector3());
-  camera->subject = grid;
-  camera->enable_input = true;
-  camera->set_parent(&scene);
-  scene.set_current_camera(camera);
+  Camera* camera1 = make_camera(70);
+  camera1->transform = types::Transform(vector3(2, 2, 2), vector3());
+  camera1->subject = grid;
+  camera1->enable_input = true;
+  camera1->set_parent(&scene);
 
   Camera* camera2 = make_camera(70);
   camera2->transform = types::Transform(vector3(0, 1, 3), vector3());
-  // camera->subject = grid;
   camera2->set_parent(&scene);
-  scene.set_current_camera(camera);
+
+  Camera* camera3 = make_camera(70);
+  camera3->transform = types::Transform(vector3(0, 1, 3), vector3());
+  camera3->set_parent(c1);
+
+  Camera* camera4 = make_camera(70);
+  camera4->transform = types::Transform(vector3(0, 1, 3), vector3());
+  camera4->set_parent(c2);
 
   core::TaskScheduler& task = core::TaskScheduler::instance();
 
-  task.add_frame(camera);
+  task.add_frame(camera1);
   task.add_frame(camera2);
+  task.add_frame(camera3);
+  task.add_frame(camera4);
 }
 
 int main(void)
 {
-  if (!core::engine.initialize("3D Rendering Engine", 1000, 800, init_scene))
+  if (!core::engine.initialize("3D Rendering Engine", 1280, 960, init_scene))
     return 1;
 
   core::engine.run();

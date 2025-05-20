@@ -76,7 +76,9 @@ namespace core
     {
       init_sdl();
 
-      window_ = SDL_CreateWindow(title, 0, 0, width, height, SDL_WINDOW_OPENGL);
+      window_ = SDL_CreateWindow(title, 0, 0, width, height,
+                                 SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE
+                                     | SDL_WINDOW_UTILITY);
       if (!window_)
         throw std::runtime_error(SDL_GetError());
 
@@ -88,7 +90,8 @@ namespace core
 
       int_imgui(window_, context_);
 
-      frame_time_ = 0;
+      frame_time_ = 10;
+      SDL_GL_SetSwapInterval(0);
 
       // TODO: Use argc and argv to create the scene.
       init(scene_);

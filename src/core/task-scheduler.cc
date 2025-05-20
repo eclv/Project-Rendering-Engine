@@ -64,16 +64,17 @@ namespace core
 
       int side = sqrt(frames.size());
 
-      float width = static_cast<float>(w) / static_cast<float>(frames.size());
-      float height = h - 30;//static_cast<float>(h) / static_cast<float>(frames.size());
+      float width = static_cast<float>(w) / static_cast<float>(frames.size() / side);
+      float height = static_cast<float>(h - 30) / side;
 
       int index = 0;
       for (auto& frame : frames)
       {
-        ImGui::SetNextWindowPos(ImVec2(index * width, 0), ImGuiCond_Always);
-        ImGui::SetNextWindowSize(ImVec2(width, height),
-                                 ImGuiCond_Always);
-        ImGui::Begin((std::string("Scene ") + std::to_string(index++)).data(),
+        ImGui::SetNextWindowPos(
+            ImVec2((index % side) * width, (index / side) * height),
+            ImGuiCond_Always);
+        ImGui::SetNextWindowSize(ImVec2(width, height), ImGuiCond_Always);
+        ImGui::Begin((std::string("Cam ") + std::to_string(++index)).data(),
                      nullptr, ImGuiWindowFlags_NoCollapse);
         ImGui::Button("Close");
 
