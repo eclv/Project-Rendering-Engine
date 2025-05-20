@@ -156,7 +156,7 @@ namespace core
 
       int_imgui(window_, context_);
 
-      frame_time_ = 1;
+      frame_time_ = 16;
       SDL_GL_SetSwapInterval(0);
 
       // TODO: Use argc and argv to create the scene.

@@ -13,8 +13,5 @@ namespace gfx
     UniformMaterial(const math::color3& baseColor);
 
     void apply(const RenderContext& context) const override;
-
-  private:
-    math::color3 baseColor_;
   };
 } // namespace gfx

@@ -35,6 +35,8 @@ add_executable(${PROJECT_NAME}
   src/core/task-scheduler.cc
   src/core/update-visitor.cc
 
+  src/editor/properties.cc
+
   src/gfx/material.cc
   src/gfx/phong-material.cc
   src/gfx/shader.cc

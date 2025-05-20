@@ -15,7 +15,6 @@ namespace gfx
     void apply(const RenderContext& context) const override;
 
   private:
-    math::color3 baseColor_;
     math::color3 ambient_;
 
     float diffuse_ = 1.0f;

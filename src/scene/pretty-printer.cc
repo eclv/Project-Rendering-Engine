@@ -8,6 +8,7 @@
 #include <scene/mesh.hh>
 #include <scene/pretty-printer.hh>
 #include <scene/scene.hh>
+#include <editor/properties.hh>
 
 #define WIDTH_OFFSET 5
 #define WIDTH_SIZE 20
@@ -25,11 +26,18 @@ namespace scene
 
     ImGui::SetCursorPos(ImVec2(WIDTH_OFFSET + WIDTH_SIZE * depth_,
                                HEIGHT_OFFSET + HEIGHT_SIZE * size_++));
-    ImGui::Button(scene.name.data());
+    if (ImGui::Button(scene.name.data()))
+      current_ = &scene;
 
     depth_++;
     Visitor::operator()(scene);
     depth_--;
+
+    if (current_)
+    {
+      editor::Properties p;
+      current_->accept(p);
+    }
 
     ImGui::End();
   }
@@ -38,7 +46,8 @@ namespace scene
   {
     ImGui::SetCursorPos(ImVec2(WIDTH_OFFSET + WIDTH_SIZE * depth_,
                                HEIGHT_OFFSET + HEIGHT_SIZE * size_++));
-    ImGui::Button(camera.name.data());
+    if (ImGui::Button(camera.name.data()))
+      current_ = &camera;
 
     depth_++;
     Visitor::operator()(camera);
@@ -49,7 +58,8 @@ namespace scene
   {
     ImGui::SetCursorPos(ImVec2(WIDTH_OFFSET + WIDTH_SIZE * depth_,
                                HEIGHT_OFFSET + HEIGHT_SIZE * size_++));
-    ImGui::Button(directionalLight.name.data());
+    if (ImGui::Button(directionalLight.name.data()))
+      current_ = &directionalLight;
 
     depth_++;
     Visitor::operator()(directionalLight);
@@ -60,7 +70,8 @@ namespace scene
   {
     ImGui::SetCursorPos(ImVec2(WIDTH_OFFSET + WIDTH_SIZE * depth_,
                                HEIGHT_OFFSET + HEIGHT_SIZE * size_++));
-    ImGui::Button(grid.name.data());
+    if (ImGui::Button(grid.name.data()))
+      current_ = &grid;
 
     depth_++;
     Visitor::operator()(grid);
@@ -71,7 +82,8 @@ namespace scene
   {
     ImGui::SetCursorPos(ImVec2(WIDTH_OFFSET + WIDTH_SIZE * depth_,
                                HEIGHT_OFFSET + HEIGHT_SIZE * size_++));
-    ImGui::Button(mesh.name.data());
+    if (ImGui::Button(mesh.name.data()))
+      current_ = &mesh;
 
     depth_++;
     Visitor::operator()(mesh);

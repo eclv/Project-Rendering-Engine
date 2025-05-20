@@ -9,6 +9,7 @@ namespace math
     color3(float r, float g, float b);
 
     const float* data() const;
+    float* data();
 
     float r = 0.0f;
     float g = 0.0f;

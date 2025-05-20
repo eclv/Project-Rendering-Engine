@@ -21,6 +21,7 @@ namespace math
     vector3 operator/(float val) const;
 
     const float* data() const;
+    float* data();
 
     float x = 0.0f;
     float y = 0.0f;

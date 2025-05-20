@@ -41,6 +41,7 @@ namespace scene
   Mesh::Mesh(const std::string& name, const std::string& filename)
     : Object(name)
     , material(std::make_shared<gfx::PhongMaterial>())
+    , size(vector3(1, 1, 1))
   {
     std::vector<Vertex> vertices;
     std::vector<u32> triangles;
@@ -167,6 +168,7 @@ namespace scene
     : Object(name)
     , triangles_count_(triangles.size())
     , material(std::make_shared<gfx::PhongMaterial>())
+    , size(vector3(1, 1, 1))
   {
     std::vector<u32> edges = build_edges(triangles);
     edges_count_ = edges.size();

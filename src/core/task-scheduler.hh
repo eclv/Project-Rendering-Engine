@@ -7,6 +7,7 @@
 
 #include <render/renderer.hh>
 #include <scene/camera.hh>
+#include <scene/pretty-printer.hh>
 
 namespace core
 {
@@ -55,6 +56,8 @@ namespace core
     bool should_exit_;
 
     std::vector<Frame> frames_;
+
+    scene::PrettyPrinter printer_;
   };
 } // namespace core
 

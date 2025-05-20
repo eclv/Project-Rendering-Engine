@@ -81,8 +81,7 @@ namespace gfx
   {}
 
   PhongMaterial::PhongMaterial(const color3& baseColor, const color3& ambient)
-    : Material(get_shader())
-    , baseColor_(baseColor)
+    : Material(get_shader(), baseColor)
     , ambient_(ambient)
   {}
 
@@ -94,7 +93,7 @@ namespace gfx
     shader_->set_uniform("view", context.view);
     shader_->set_uniform("model", context.model);
     shader_->set_uniform("ambient", ambient_);
-    shader_->set_uniform("objectColor", baseColor_);
+    shader_->set_uniform("objectColor", color);
 
     auto directional_lights = context.directional_lights;
     auto directional_lights_count = directional_lights.size();

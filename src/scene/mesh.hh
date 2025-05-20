@@ -35,6 +35,7 @@ namespace scene
     u32 get_triangles_ebo_id() const;
     u32 get_edges_ebo_id() const;
 
+    math::vector3 size;
     std::shared_ptr<gfx::Material> material;
 
   private:

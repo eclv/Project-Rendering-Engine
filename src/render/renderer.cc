@@ -55,6 +55,15 @@ namespace render
   {
     if (mesh.material)
     {
+      // clang-format off
+      const float data[16] = {
+        mesh.size.x, 0,           0,           0,
+        0,           mesh.size.y, 0,           0,
+        0,           0,           mesh.size.z, 0,
+        0,           0,           0,           1,
+      };
+      // clang-format on
+
       gfx::RenderContext context;
       context.vao_id = mesh.get_vao_id();
       context.ebo_id = mesh.get_triangles_ebo_id();
@@ -62,7 +71,7 @@ namespace render
       context.mode = GL_TRIANGLES;
       context.projection = projection_;
       context.view = view_;
-      context.model = mesh.transform.get_matrix();
+      context.model = mesh.transform.get_matrix() * matrix4(data);
       context.directional_lights = directionalLights_;
 
       mesh.material->apply(context);

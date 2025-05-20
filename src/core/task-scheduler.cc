@@ -61,7 +61,7 @@ namespace core
       updateVisitor(engine.get_scene());
     }
 
-    void render(std::vector<Frame> frames)
+    void render(std::vector<Frame> frames, scene::PrettyPrinter& p)
     {
       Engine& engine = Engine::instance();
       glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -143,8 +143,6 @@ namespace core
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
       }
 
-      scene::PrettyPrinter p;
-
       ImGui::SetNextWindowPos(ImVec2(0, 0), ImGuiCond_Always);
       ImGui::SetNextWindowSize(ImVec2(300, h - 30), ImGuiCond_Always);
       p(engine.get_scene());
@@ -167,7 +165,7 @@ namespace core
   {
     should_exit_ = process_input();
     update();
-    render(frames_);
+    render(frames_, printer_);
   }
 
   int TaskScheduler::add_frame(scene::Camera* camera)

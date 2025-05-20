@@ -25,9 +25,11 @@ namespace gfx
   class Material
   {
   public:
-    Material(std::shared_ptr<gfx::Shader> shader);
+    Material(std::shared_ptr<gfx::Shader> shader, const math::color3& color);
 
     virtual void apply(const RenderContext& context) const = 0;
+
+    math::color3 color;
 
   protected:
     std::shared_ptr<Shader> shader_;

@@ -2,11 +2,11 @@
 #include <cmath>
 
 #include <core/input.hh>
+#include <core/update-visitor.hh>
 #include <math/matrix4.hh>
 #include <math/vector3.hh>
 #include <scene/camera.hh>
 #include <scene/mesh.hh>
-#include <core/update-visitor.hh>
 
 using namespace math;
 using namespace types;
@@ -83,31 +83,31 @@ namespace core
 
   void UpdateVisitor::operator()(scene::Mesh& mesh)
   {
-    float dt = core::input.get_delta_time();
+    // float dt = core::input.get_delta_time();
 
-    static int b = 0;
+    // static int b = 0;
 
-    static vector3 dir;
+    // static vector3 dir;
 
-    if (b == 0)
-    {
-      auto rot = matrix4::rotate(60.0f * dt * M_PI / 180.0f, vector3(0, 1, 0));
+    // if (b == 0)
+    // {
+    //   auto rot = matrix4::rotate(60.0f * dt * M_PI / 180.0f, vector3(0, 1, 0));
 
-      mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
-      // mesh.transform += mesh.transform.get_look_vector() * 0.01f;
-    }
-    else if (b == 1)
-    {
-      auto rot = matrix4::rotate(60.0f * dt * M_PI / 180.0f, vector3(1, 0, 0));
-      mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
-    }
-    else
-    {
-      auto rot = matrix4::rotate(-60.0f * dt * M_PI / 180.0f, vector3(0, 1, 0));
-      mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
-    }
+    //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+    //   // mesh.transform += mesh.transform.get_look_vector() * 0.01f;
+    // }
+    // else if (b == 1)
+    // {
+    //   auto rot = matrix4::rotate(60.0f * dt * M_PI / 180.0f, vector3(1, 0, 0));
+    //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+    // }
+    // else
+    // {
+    //   auto rot = matrix4::rotate(-60.0f * dt * M_PI / 180.0f, vector3(0, 1, 0));
+    //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+    // }
 
-    b = (b + 1) % 3;
+    // b = (b + 1) % 3;
 
     Visitor::operator()(mesh);
   }

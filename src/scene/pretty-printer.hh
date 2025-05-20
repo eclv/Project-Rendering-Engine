@@ -14,6 +14,7 @@ namespace scene
     void operator()(Mesh& mesh);
 
   private:
+    Instance* current_ = nullptr;
     int depth_;
     int size_;
   };

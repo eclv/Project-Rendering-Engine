@@ -1,5 +1,7 @@
 #include <iostream>
 
+#include <imgui.h>
+
 #include <core/engine.hh>
 #include <core/task-scheduler.hh>
 #include <gfx/phong-material.hh>
@@ -17,18 +19,20 @@ void init_scene(Scene& scene)
   auto blue = std::make_shared<gfx::UniformMaterial>(color3(0.2f, 0.5f, 0.8f));
 
   Mesh* c1 = new Cube("RedCube");
-  c1->transform = types::Transform(matrix4::translate(vector3(0, 0, 0)));
-  c1->material = red;
+  c1->transform = types::Transform(matrix4::translate(vector3(0, 0.5f, 0)));
+  // c1->material = red;
+  c1->size = vector3(1, 2, 1);
   c1->set_parent(&scene);
 
   Cube* c2 = make_cube("WhiteCube");
   c2->transform = types::Transform(matrix4::translate(vector3(-1, 0, 0)));
-  c2->material = blue;
+  // c2->material = blue;
   c2->set_parent(c1);
 
   Mesh* c3 = new Mesh("Sphere", "sphere.obj");
   c3->transform = types::Transform(matrix4::translate(vector3(-1, 1, 0)));
-  c3->material = red;
+  // c3->material = red;
+  c3->size = vector3(1, 1, 1);
   c3->set_parent(c2);
 
   DirectionalLight* dir = new DirectionalLight("DirectionnalLight");
@@ -62,9 +66,9 @@ void init_scene(Scene& scene)
   core::TaskScheduler& task = core::TaskScheduler::instance();
 
   task.add_frame(camera1);
-  // task.add_frame(camera2);
-  // task.add_frame(camera3);
-  // task.add_frame(camera4);
+  task.add_frame(camera2);
+  task.add_frame(camera3);
+  task.add_frame(camera4);
 }
 
 int main(void)

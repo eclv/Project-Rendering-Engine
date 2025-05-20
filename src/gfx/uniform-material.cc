@@ -48,8 +48,7 @@ namespace gfx
   {}
 
   UniformMaterial::UniformMaterial(const color3& baseColor)
-    : Material(get_shader())
-    , baseColor_(baseColor)
+    : Material(get_shader(), baseColor)
   {}
 
   void UniformMaterial::apply(const RenderContext& context) const
@@ -59,7 +58,7 @@ namespace gfx
     shader_->set_uniform("projection", context.projection);
     shader_->set_uniform("view", context.view);
     shader_->set_uniform("model", context.model);
-    shader_->set_uniform("color", baseColor_);
+    shader_->set_uniform("color", color);
 
     glBindVertexArray(context.vao_id);
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, context.ebo_id);
