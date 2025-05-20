@@ -29,6 +29,7 @@ add_executable(${PROJECT_NAME}
   lib/types/transform.cc
 
   src/anim/interpolation.cc
+  src/anim/animation.cc
 
   src/core/engine.cc
   src/core/input.cc

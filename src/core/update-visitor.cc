@@ -7,6 +7,8 @@
 #include <math/vector3.hh>
 #include <scene/camera.hh>
 #include <scene/mesh.hh>
+#include <core/update-visitor.hh>
+#include <anim/animation.hh>
 
 using namespace math;
 using namespace types;
@@ -109,6 +111,23 @@ namespace core
 
     // b = (b + 1) % 3;
 
+    //b = (b + 1) % 3;
+    // static std::list<std::tuple<int, math::matrix4>> event
+    // {
+    //   std::make_tuple(0, mesh.transform.matrix),
+    //   std::make_tuple(2, Transform(vector3(), vector3(1,1,1)).matrix),
+    //   std::make_tuple(2, Transform(vector3(), vector3(0,1,0)).matrix)
+    // };
+    // static anim::Animation animat(10, true, event);
+    // static bool tmp = false;
+    // if (animat.start == false && tmp == false)
+    // {
+    //   animat.Start();
+    //   tmp = true;
+    // }
+    // auto t = animat.Update();
+    
+    // mesh.transform.matrix = t;
     Visitor::operator()(mesh);
   }
-} // namespace core
+} // namespace core;
