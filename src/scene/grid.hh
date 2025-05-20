@@ -10,7 +10,7 @@ namespace scene
   class Grid : public Object
   {
   public:
-    Grid();
+    Grid(const std::string& name);
     ~Grid();
 
     void accept(Visitor& visitor) override;

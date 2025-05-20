@@ -9,6 +9,6 @@ namespace scene
   class Cube : public Mesh
   {
   public:
-    Cube();
+    Cube(const std::string& name);
   };
 } // namespace scene

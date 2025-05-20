@@ -2,8 +2,9 @@
 
 namespace scene
 {
-  void Scene::accept(Visitor& visitor)
-  {
-    visitor(*this);
-  }
+  Scene::Scene()
+    : Instance("Scene")
+  {}
+
+  void Scene::accept(Visitor& visitor) { visitor(*this); }
 } // namespace scene

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <set>
+#include <string>
 
 #include <scene/visitor.hh>
 
@@ -9,6 +10,7 @@ namespace scene
   class Instance
   {
   public:
+    Instance(const std::string& name);
     virtual ~Instance();
 
     virtual void set_parent(Instance* parent);
@@ -18,6 +20,8 @@ namespace scene
     virtual std::set<Instance*> get_children() const;
 
     virtual void accept(Visitor& visitor) = 0;
+
+    std::string name;
 
   protected:
     Instance* parent_ = nullptr;

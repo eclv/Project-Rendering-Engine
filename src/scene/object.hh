@@ -8,6 +8,8 @@ namespace scene
   class Object : public Instance
   {
   public:
+    Object(const std::string& name);
+
     void accept(Visitor& visitor) override = 0;
 
     void set_parent(Instance* parent) override;

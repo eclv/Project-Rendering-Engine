@@ -8,8 +8,7 @@ namespace scene
   class Camera : public Object
   {
   public:
-    Camera(float field_of_view);
-    Camera(float field_of_view, Object* subject);
+    Camera(const std::string& name, float field_of_view);
 
     math::matrix4 compute_view() const;
     math::matrix4 compute_projection(int width, int height) const;

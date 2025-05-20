@@ -1,0 +1,79 @@
+#include <string>
+
+#include <imgui.h>
+
+#include <scene/camera.hh>
+#include <scene/directional-light.hh>
+#include <scene/grid.hh>
+#include <scene/mesh.hh>
+#include <scene/pretty-printer.hh>
+#include <scene/scene.hh>
+
+#define WIDTH_OFFSET 10
+#define WIDTH_SIZE 20
+#define HEIGHT_OFFSET 20
+#define HEIGHT_SIZE 20
+
+namespace scene
+{
+  void PrettyPrinter::operator()(Scene& scene)
+  {
+    depth_ = 0;
+    size_ = 0;
+
+    ImGui::Begin("Scene Tree");
+
+    ImGui::SetCursorPos(ImVec2(WIDTH_OFFSET + WIDTH_SIZE * depth_,
+                               HEIGHT_OFFSET + HEIGHT_SIZE * size_++));
+    ImGui::Button(scene.name.data());
+
+    depth_++;
+    Visitor::operator()(scene);
+    depth_--;
+    ImGui::End();
+  }
+
+  void PrettyPrinter::operator()(Camera& camera)
+  {
+    ImGui::SetCursorPos(ImVec2(WIDTH_OFFSET + WIDTH_SIZE * depth_,
+                               HEIGHT_OFFSET + HEIGHT_SIZE * size_++));
+    ImGui::Button(camera.name.data());
+
+    depth_++;
+    Visitor::operator()(camera);
+    depth_--;
+  }
+
+  void PrettyPrinter::operator()(DirectionalLight& directionalLight)
+  {
+    ImGui::SetCursorPos(ImVec2(WIDTH_OFFSET + WIDTH_SIZE * depth_,
+                               HEIGHT_OFFSET + HEIGHT_SIZE * size_++));
+    ImGui::Button(directionalLight.name.data());
+
+    depth_++;
+    Visitor::operator()(directionalLight);
+    depth_--;
+  }
+
+  void PrettyPrinter::operator()(Grid& grid)
+  {
+    ImGui::SetCursorPos(ImVec2(WIDTH_OFFSET + WIDTH_SIZE * depth_,
+                               HEIGHT_OFFSET + HEIGHT_SIZE * size_++));
+    ImGui::Button(grid.name.data());
+
+    depth_++;
+    Visitor::operator()(grid);
+    depth_--;
+  }
+
+  void PrettyPrinter::operator()(Mesh& mesh)
+  {
+    ImGui::SetCursorPos(ImVec2(HEIGHT_OFFSET + WIDTH_SIZE * depth_,
+                               HEIGHT_OFFSET + HEIGHT_SIZE * size_++));
+    ImGui::Button(mesh.name.data());
+
+    depth_++;
+    Visitor::operator()(mesh);
+    depth_--;
+  }
+} // namespace scene

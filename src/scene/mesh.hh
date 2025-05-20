@@ -21,8 +21,8 @@ namespace scene
   class Mesh : public Object
   {
   public:
-    Mesh(std::vector<Vertex> vertices, std::vector<u32> triangles);
-    Mesh(const std::string& filename);
+    Mesh(const std::string& name, std::vector<Vertex> vertices, std::vector<u32> triangles);
+    Mesh(const std::string& name, const std::string& filename);
 
     virtual ~Mesh();
 

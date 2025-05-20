@@ -67,10 +67,12 @@ namespace scene
     }
   } // namespace
 
-  Grid::Grid()
-    : material_(
+  Grid::Grid(const std::string& name)
+    : Object(name)
+    , material_(
           std::make_shared<gfx::UniformMaterial>(color3(0.5f, 0.5f, 0.5f)))
   {
+    // TODO: add size as an argument
     int size = 7;
     auto vertices = generateVertices(size);
     auto edges = generateEdges(size);

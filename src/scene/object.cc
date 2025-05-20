@@ -2,6 +2,10 @@
 
 namespace scene
 {
+  Object::Object(const std::string& name)
+    : Instance(name)
+  {}
+
   void Object::set_parent(Instance* parent)
   {
     Instance* cur = parent;

@@ -4,6 +4,10 @@
 
 namespace scene
 {
+  Instance::Instance(const std::string& name)
+    : name(name)
+  {}
+
   Instance::~Instance()
   {
     for (auto instance : children_)

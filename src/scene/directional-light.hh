@@ -10,10 +10,7 @@ namespace scene
   class DirectionalLight : public Light
   {
   public:
-    DirectionalLight();
-    DirectionalLight(const math::color3& color);
-    DirectionalLight(const math::vector3& direction);
-    DirectionalLight(const math::color3& color, const math::vector3& direction);
+    DirectionalLight(const std::string& name);
 
     void accept(Visitor& visitor) override;
 

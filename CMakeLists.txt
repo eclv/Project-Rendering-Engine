@@ -46,6 +46,7 @@ add_executable(${PROJECT_NAME}
   src/scene/light.cc
   src/scene/mesh.cc
   src/scene/object.cc
+  src/scene/pretty-printer.cc
   src/scene/scene.cc
   src/scene/visitor.cc
 

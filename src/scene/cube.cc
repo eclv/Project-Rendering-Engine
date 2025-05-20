@@ -52,6 +52,6 @@ namespace scene
     // clang-format on
   } // namespace
 
-  Cube::Cube() 
-    : Mesh(vertices, triangles) {};
+  Cube::Cube(const std::string& name)
+    : Mesh(name, vertices, triangles) {};
 } // namespace scene

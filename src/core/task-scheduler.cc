@@ -10,6 +10,7 @@
 #include <core/task-scheduler.hh>
 #include <render/renderer.hh>
 #include <scene/grid.hh>
+#include <scene/pretty-printer.hh>
 
 using namespace render;
 
@@ -64,14 +65,15 @@ namespace core
 
       int side = sqrt(frames.size());
 
-      float width = static_cast<float>(w) / static_cast<float>(frames.size() / side);
+      float width = static_cast<float>(w - 300)
+          / static_cast<float>(frames.size() / side);
       float height = static_cast<float>(h - 30) / side;
 
       int index = 0;
       for (auto& frame : frames)
       {
         ImGui::SetNextWindowPos(
-            ImVec2((index % side) * width, (index / side) * height),
+            ImVec2(300 + (index % side) * width, (index / side) * height),
             ImGuiCond_Always);
         ImGui::SetNextWindowSize(ImVec2(width, height), ImGuiCond_Always);
         ImGui::Begin((std::string("Cam ") + std::to_string(++index)).data(),
@@ -120,6 +122,12 @@ namespace core
 
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
       }
+
+      scene::PrettyPrinter p;
+
+      ImGui::SetNextWindowPos(ImVec2(0, 0), ImGuiCond_Always);
+      ImGui::SetNextWindowSize(ImVec2(300, h - 30), ImGuiCond_Always);
+      p(engine.get_scene());
 
       ImGui::Render();
       ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());

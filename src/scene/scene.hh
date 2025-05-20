@@ -18,6 +18,8 @@ namespace scene
   class Scene : public Instance
   {
   public:
+    Scene();
+
     void accept(Visitor& visitor) override;
 
     /// @brief Override the parent-setting behavior to prevent attaching a

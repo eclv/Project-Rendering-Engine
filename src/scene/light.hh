@@ -10,8 +10,8 @@ namespace scene
   class Light : public Instance
   {
   public:
-    Light();
-    Light(const math::color3& color);
+    Light(const std::string& name);
+    Light(const std::string& name, const math::color3& color);
 
     void accept(Visitor& visitor) override = 0;
 

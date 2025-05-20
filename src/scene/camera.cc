@@ -6,16 +6,11 @@ using namespace math;
 
 namespace scene
 {
-  Camera::Camera(float field_of_view)
-    : field_of_view(field_of_view)
+  Camera::Camera(const std::string& name, float field_of_view)
+    : Object(name)
+    , field_of_view(field_of_view)
     , enable_input(false)
     , subject(nullptr)
-  {}
-
-  Camera::Camera(float field_of_view, Object* subject)
-    : field_of_view(field_of_view)
-    , enable_input(false)
-    , subject(subject)
   {}
 
   math::matrix4 Camera::compute_view() const

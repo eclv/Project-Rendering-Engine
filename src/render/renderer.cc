@@ -108,7 +108,7 @@ namespace render
       //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
       // }
 
-      // b = (b + 1) % 2;
+      // b = (b + 1) % 3;
 
       gfx::RenderContext context;
       context.vao_id = mesh.get_vao_id();

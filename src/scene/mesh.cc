@@ -38,8 +38,9 @@ namespace scene
     }
   } // namespace
 
-  Mesh::Mesh(const std::string& filename)
-    : material(std::make_shared<gfx::PhongMaterial>())
+  Mesh::Mesh(const std::string& name, const std::string& filename)
+    : Object(name)
+    , material(std::make_shared<gfx::PhongMaterial>())
   {
     std::vector<Vertex> vertices;
     std::vector<u32> triangles;
@@ -161,8 +162,10 @@ namespace scene
     glBindVertexArray(0);
   }
 
-  Mesh::Mesh(std::vector<Vertex> vertices, std::vector<u32> triangles)
-    : triangles_count_(triangles.size())
+  Mesh::Mesh(const std::string& name, std::vector<Vertex> vertices,
+             std::vector<u32> triangles)
+    : Object(name)
+    , triangles_count_(triangles.size())
     , material(std::make_shared<gfx::PhongMaterial>())
   {
     std::vector<u32> edges = build_edges(triangles);
