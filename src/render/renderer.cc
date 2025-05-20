@@ -1,5 +1,7 @@
+#include <algorithm>
 #include <cmath>
 
+#include <SDL2/SDL.h>
 #include <imgui.h>
 
 #include <core/input.hh>
@@ -40,6 +42,24 @@ namespace render
         camera.transform += -up * speed * dt;
       if (core::input.get_key(core::Input::KeyCode::E))
         camera.transform += up * speed * dt;
+      if (core::input.get_key(core::Input::KeyCode::Mouse1))
+        core::input.lock_mouse();
+      else
+        core::input.unlock_mouse();
+
+      if (core::input.mouse_locked)
+      {
+        camera.transform = Transform(
+            camera.transform.get_position()
+                + camera.transform.get_right_vector()
+                    * (std::clamp(core::input.mouse_motion.x, -100.0f, 100.0f) / 1000.0f)
+            // + camera.transform.get_up_vector()
+            // * (core::input.mouse_motion.y / 1000.0f)
+            ,
+            camera.transform.get_position()
+                + camera.transform.get_look_vector() * 3);
+        // std::cout << core::input.mouse_motion << "\n";
+      }
     }
 
     if (camera.subject)
@@ -81,34 +101,34 @@ namespace render
   {
     if (mesh.material)
     {
-      // float dt = core::input.get_delta_time();
+      float dt = core::input.get_delta_time();
 
-      // static int b = 0;
+      static int b = 0;
 
-      // static vector3 dir;
+      static vector3 dir;
 
-      // if (b == 0)
-      // {
-      //   auto rot =
-      //       matrix4::rotate(30.0f * dt * M_PI / 180.0f, vector3(0, 1, 0));
+      if (b == 0)
+      {
+        auto rot =
+            matrix4::rotate(60.0f * dt * M_PI / 180.0f, vector3(0, 1, 0));
 
-      //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
-      //   mesh.transform += mesh.transform.get_look_vector() * 0.01f;
-      // }
-      // else if (b == 1)
-      // {
-      //   auto rot =
-      //       matrix4::rotate(30.0f * dt * M_PI / 180.0f, vector3(1, 0, 0));
-      //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
-      // }
-      // else
-      // {
-      //   auto rot =
-      //       matrix4::rotate(-30.0f * dt * M_PI / 180.0f, vector3(0, 1, 0));
-      //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
-      // }
+        mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+        // mesh.transform += mesh.transform.get_look_vector() * 0.01f;
+      }
+      else if (b == 1)
+      {
+        auto rot =
+            matrix4::rotate(60.0f * dt * M_PI / 180.0f, vector3(1, 0, 0));
+        mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+      }
+      else
+      {
+        auto rot =
+            matrix4::rotate(-60.0f * dt * M_PI / 180.0f, vector3(0, 1, 0));
+        mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+      }
 
-      // b = (b + 1) % 3;
+      b = (b + 1) % 3;
 
       gfx::RenderContext context;
       context.vao_id = mesh.get_vao_id();
@@ -133,7 +153,7 @@ namespace render
       // ImGui::Checkbox("Wireframe", &wireframe);
 
       // if (wireframe)
-      //   mat.apply(context);
+      // mat.apply(context);
     }
 
     Visitor::operator()(mesh);

@@ -23,9 +23,10 @@ void init_scene(Scene& scene)
 
   Cube* c2 = make_cube("WhiteCube");
   c2->transform = types::Transform(matrix4::translate(vector3(-1, 0, 0)));
+  c2->material = blue;
   c2->set_parent(c1);
 
-  Mesh* c3 = new Mesh("Suzanne", "suzanne.obj");
+  Mesh* c3 = new Mesh("Sphere", "sphere.obj");
   c3->transform = types::Transform(matrix4::translate(vector3(-1, 1, 0)));
   c3->material = red;
   c3->set_parent(c2);
@@ -42,21 +43,21 @@ void init_scene(Scene& scene)
 
   Camera* camera1 = make_camera("Cam1", 70);
   camera1->transform = types::Transform(vector3(2, 2, 2), vector3());
-  camera1->subject = grid;
+  // camera1->subject = grid;
   camera1->enable_input = true;
   camera1->set_parent(&scene);
 
   Camera* camera2 = make_camera("Cam2", 70);
   camera2->transform = types::Transform(vector3(0, 1, 3), vector3());
-  camera2->set_parent(&scene);
+  camera2->set_parent(c1);
 
   Camera* camera3 = make_camera("Cam3", 70);
   camera3->transform = types::Transform(vector3(0, 1, 3), vector3());
-  camera3->set_parent(c1);
+  camera3->set_parent(c2);
 
   Camera* camera4 = make_camera("Cam4", 70);
   camera4->transform = types::Transform(vector3(0, 1, 3), vector3());
-  camera4->set_parent(c2);
+  camera4->set_parent(c3);
 
   core::TaskScheduler& task = core::TaskScheduler::instance();
 

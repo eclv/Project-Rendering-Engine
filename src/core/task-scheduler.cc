@@ -34,6 +34,17 @@ namespace core
             input.key_status[event.key.keysym.sym - 97] =
                 event.key.state == SDL_PRESSED;
         }
+        else if (event.type == SDL_MOUSEBUTTONDOWN
+                 || event.type == SDL_MOUSEBUTTONUP)
+        {
+          input.key_status[25 + event.button.button] =
+              event.type == SDL_MOUSEBUTTONDOWN;
+        }
+        else if (event.type == SDL_MOUSEMOTION)
+        {
+          input.mouse_motion.x = event.motion.xrel;
+          input.mouse_motion.y = event.motion.yrel;
+        }
 
         ImGui_ImplSDL2_ProcessEvent(&event);
       }

@@ -9,9 +9,9 @@
 #include <scene/pretty-printer.hh>
 #include <scene/scene.hh>
 
-#define WIDTH_OFFSET 10
+#define WIDTH_OFFSET 5
 #define WIDTH_SIZE 20
-#define HEIGHT_OFFSET 20
+#define HEIGHT_OFFSET 25
 #define HEIGHT_SIZE 20
 
 namespace scene
@@ -30,6 +30,7 @@ namespace scene
     depth_++;
     Visitor::operator()(scene);
     depth_--;
+
     ImGui::End();
   }
 
@@ -68,7 +69,7 @@ namespace scene
 
   void PrettyPrinter::operator()(Mesh& mesh)
   {
-    ImGui::SetCursorPos(ImVec2(HEIGHT_OFFSET + WIDTH_SIZE * depth_,
+    ImGui::SetCursorPos(ImVec2(WIDTH_OFFSET + WIDTH_SIZE * depth_,
                                HEIGHT_OFFSET + HEIGHT_SIZE * size_++));
     ImGui::Button(mesh.name.data());
 
