@@ -2,8 +2,10 @@
 
 #include <imgui.h>
 
+#include <anim/interpolation.hh>
 #include <gfx/material.hh>
 #include <math/color3.hh>
+#include <math/quaternion.hh>
 #include <render/renderer.hh>
 #include <scene/directional-light.hh>
 #include <scene/grid.hh>
@@ -12,6 +14,7 @@
 
 using namespace math;
 using namespace scene;
+using namespace anim;
 
 namespace render
 {
@@ -51,13 +54,25 @@ namespace render
   {
     if (mesh.material)
     {
-      // static int b = 0;
-
+      // test lerp
+      static float t = 0.0f;
+      static types::Transform transform1 = mesh.transform;
+      static Interpolation interpol(
+          mesh.transform.get_matrix(),
+          mesh.transform.get_matrix()
+              * matrix4::rotate(M_PI / 2, vector3(0, -1, 0))
+              * matrix4::translate(vector3(1, 0,0)),
+          5);
+      static int b = 0;
+      if (b == 0)
+      {
+        mesh.transform = types::Transform(interpol.Update(0.017f * 3.0f));
+      }
       // static vector3 dir;
 
       // if (b == 0)
       // {
-      //   auto rot = matrix4::rotate(1.0f * M_PI / 180.0f, vector3(0, 1, 0));
+      //   auto rot = matrix4::rotate(1.0f * M_PI / 180.0f, vector3(1, 1, 1));
       //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
       // }
       // else if (b == 1)
@@ -71,7 +86,7 @@ namespace render
       //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
       // }
 
-      // b = (b + 1) % 3;
+      b = (b + 1) % 3;
 
       gfx::RenderContext context;
       context.vao_id = mesh.get_vao_id();

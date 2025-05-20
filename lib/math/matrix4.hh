@@ -22,6 +22,8 @@ namespace math
     matrix4 operator*(const matrix4& mat) const;
     matrix4 operator*(float val) const;
 
+    matrix4 operator+(const matrix4& mat) const;
+
     const float* operator[](int i) const;
     float* operator[](int i);
 
