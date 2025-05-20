@@ -39,10 +39,8 @@ void init_scene(Scene& scene)
   grid->set_parent(&scene);
 
   Camera* camera = make_camera(70);
-  camera->transform = types::Transform(matrix4::translate(vector3(2, 2, 2))
-                                       * matrix4::rotate(45 * M_PI / 180.0f, vector3(0, 1, 0))
-                                      * matrix4::rotate(-45 * M_PI / 180.0f, vector3(1, 0, 0)));
-  camera->subject = grid;
+  camera->transform = types::Transform(vector3(2, 2, 2), vector3());
+  // camera->subject = grid;
   camera->set_parent(c1);
   scene.set_current_camera(camera);
 }

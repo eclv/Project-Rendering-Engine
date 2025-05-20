@@ -10,6 +10,10 @@ namespace types
     : matrix(math::matrix4::identity())
   {}
 
+  Transform::Transform(const math::vector3& pos, const math::vector3& lookAt)
+    : matrix(matrix4::lookAt(pos, lookAt).invert())
+  {}
+
   Transform::Transform(const math::matrix4& matrix)
     : matrix(matrix)
   {}
@@ -22,34 +26,9 @@ namespace types
   {
     for (auto child : children_)
     {
-      // auto m = child->matrix * matrix;
-      // child->matrix = m;
-
       auto local = matrix.invert() * child->matrix;
 
       *child = Transform(transform.matrix * local);
-
-      // static auto diff = child->get_position() - get_position();
-      // std::cout << diff.magnitude() << "\n";
-
-      // auto xAxis = transform.get_right_vector().normalize();
-      // auto yAxis = transform.get_up_vector().normalize();
-      // auto zAxis = -transform.get_look_vector().normalize();
-
-      // auto t_diff = xAxis * diff.x + yAxis * diff.y + zAxis * diff.z;
-      // vector3 r = transform.get_position() + t_diff;
-
-      // std::cout << r << "\n";
-      // std::cout << t_diff.magnitude() << "\n\n";
-
-      // child->matrix[0][3] = r.x;
-      // child->matrix[1][3] = r.y;
-      // child->matrix[2][3] = r.z;
-
-      // auto diff2 = child->get_position() - transform.get_position();
-      // std::cout << diff2 << "\n\n";
-
-      // std::cout << xAxis << "\n" << yAxis << "\n" << zAxis << "\n\n";
     }
 
     matrix = transform.matrix;

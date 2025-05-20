@@ -13,14 +13,12 @@
 
 using namespace math;
 using namespace scene;
+using namespace types;
 
 namespace render
 {
   Renderer::Renderer(scene::Camera& camera)
   {
-    view_ = camera.compute_view();
-    projection_ = camera.compute_projection(800, 600);
-
     float dt = core::input.get_delta_time();
 
     auto look = camera.transform.get_look_vector();
@@ -40,6 +38,15 @@ namespace render
       camera.transform += -up * speed * dt;
     if (core::input.get_key(core::Input::KeyCode::E))
       camera.transform += up * speed * dt;
+
+    if (camera.subject)
+    {
+      camera.transform = Transform(camera.transform.get_position(),
+                                   camera.subject->transform.get_position());
+    }
+
+    view_ = camera.compute_view();
+    projection_ = camera.compute_projection(800, 600);
   }
 
   void Renderer::operator()(scene::Scene& scene)

@@ -10,6 +10,7 @@ namespace types
   {
   public:
     Transform();
+    Transform(const math::vector3& pos, const math::vector3& lookAt);
     Transform(const math::matrix4& matrix);
     Transform(const Transform& tr);
 
