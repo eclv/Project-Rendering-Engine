@@ -22,6 +22,7 @@ namespace scene
   {
   public:
     Mesh(std::vector<Vertex> vertices, std::vector<u32> triangles);
+    Mesh(const std::string& filename);
 
     virtual ~Mesh();
 

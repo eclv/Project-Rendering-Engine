@@ -15,7 +15,7 @@ void init_scene(Scene& scene)
   auto red = std::make_shared<gfx::PhongMaterial>(color3(0.7f, 0.2f, 0.2f));
   auto blue = std::make_shared<gfx::UniformMaterial>(color3(0.2f, 0.5f, 0.8f));
 
-  Cube* c1 = make_cube();
+  Mesh* c1 = new Cube();
   c1->transform = types::Transform(matrix4::translate(vector3(0, 0, 0)));
   c1->material = red;
   c1->set_parent(&scene);
@@ -24,9 +24,9 @@ void init_scene(Scene& scene)
   c2->transform = types::Transform(matrix4::translate(vector3(-1, 0, 0)));
   c2->set_parent(c1);
 
-  Cube* c3 = make_cube();
+  Mesh* c3 = new Mesh("suzanne.obj");
   c3->transform = types::Transform(matrix4::translate(vector3(-1, 1, 0)));
-  c3->material = blue;
+  c3->material = red;
   c3->set_parent(c2);
 
   DirectionalLight* dir = new DirectionalLight();
@@ -43,7 +43,7 @@ void init_scene(Scene& scene)
                                        * matrix4::rotate(45 * M_PI / 180.0f, vector3(0, 1, 0))
                                       * matrix4::rotate(-45 * M_PI / 180.0f, vector3(1, 0, 0)));
   camera->subject = grid;
-  camera->set_parent(c3);
+  camera->set_parent(c1);
   scene.set_current_camera(camera);
 }
 
