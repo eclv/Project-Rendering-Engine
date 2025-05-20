@@ -24,8 +24,11 @@ add_executable(${PROJECT_NAME}
   lib/math/color3.cc
   lib/math/matrix4.cc
   lib/math/vector3.cc
+  lib/math/quaternion.cc
 
   lib/types/transform.cc
+
+  src/anim/interpolation.cc
 
   src/core/engine.cc
   src/core/input.cc

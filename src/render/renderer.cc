@@ -7,6 +7,7 @@
 #include <core/input.hh>
 #include <gfx/material.hh>
 #include <math/color3.hh>
+#include <math/quaternion.hh>
 #include <render/renderer.hh>
 #include <scene/directional-light.hh>
 #include <scene/grid.hh>

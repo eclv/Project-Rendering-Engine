@@ -124,6 +124,16 @@ namespace math
     return matrix4(data);
   }
 
+  matrix4 matrix4::operator+(const matrix4& mat) const
+  {
+    matrix4 result;
+    for (int i = 0; i < 4; i++)
+      for (int j = 0; j < 4; j++)
+        result[i][j] = (*this)[i][j] + mat[i][j];
+    
+    return result;
+  }
+
   bool matrix4::isInvertible() const
   {
     // A matrix is invertible if its determinant is not zero
