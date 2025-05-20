@@ -17,6 +17,7 @@ namespace scene
     void accept(Visitor& visitor) override;
 
     float field_of_view;
+    bool enable_input;
 
     Object* subject;
   };

@@ -8,11 +8,13 @@ namespace scene
 {
   Camera::Camera(float field_of_view)
     : field_of_view(field_of_view)
+    , enable_input(false)
     , subject(nullptr)
   {}
 
   Camera::Camera(float field_of_view, Object* subject)
     : field_of_view(field_of_view)
+    , enable_input(false)
     , subject(subject)
   {}
 
@@ -37,8 +39,5 @@ namespace scene
     return matrix4::frustum(left, right, bottom, top, near_plane, far_plane);
   }
 
-  void Camera::accept(Visitor& visitor)
-  {
-    visitor(*this);
-  }
+  void Camera::accept(Visitor& visitor) { visitor(*this); }
 } // namespace scene

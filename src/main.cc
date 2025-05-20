@@ -6,6 +6,7 @@
 #include <scene/directional-light.hh>
 #include <scene/factory.hh>
 #include <types/transform.hh>
+#include <core/task-scheduler.hh>
 
 using namespace math;
 using namespace scene;
@@ -24,10 +25,10 @@ void init_scene(Scene& scene)
   c2->transform = types::Transform(matrix4::translate(vector3(-1, 0, 0)));
   c2->set_parent(c1);
 
-  Mesh* c3 = new Mesh("suzanne.obj");
-  c3->transform = types::Transform(matrix4::translate(vector3(-1, 1, 0)));
-  c3->material = red;
-  c3->set_parent(c2);
+  // Mesh* c3 = new Mesh("suzanne.obj");
+  // c3->transform = types::Transform(matrix4::translate(vector3(-1, 1, 0)));
+  // c3->material = red;
+  // c3->set_parent(c2);
 
   DirectionalLight* dir = new DirectionalLight();
   dir->color = math::color3(1.0f, 1.0f, 0.9f);
@@ -40,9 +41,21 @@ void init_scene(Scene& scene)
 
   Camera* camera = make_camera(70);
   camera->transform = types::Transform(vector3(2, 2, 2), vector3());
-  // camera->subject = grid;
-  camera->set_parent(c1);
+  camera->subject = grid;
+  camera->enable_input = true;
+  camera->set_parent(&scene);
   scene.set_current_camera(camera);
+
+  Camera* camera2 = make_camera(70);
+  camera2->transform = types::Transform(vector3(0, 1, 3), vector3());
+  // camera->subject = grid;
+  camera2->set_parent(&scene);
+  scene.set_current_camera(camera);
+
+  core::TaskScheduler& task = core::TaskScheduler::instance();
+
+  task.add_frame(camera);
+  task.add_frame(camera2);
 }
 
 int main(void)

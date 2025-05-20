@@ -17,27 +17,30 @@ using namespace types;
 
 namespace render
 {
-  Renderer::Renderer(scene::Camera& camera)
+  Renderer::Renderer(scene::Camera& camera, int width, int height)
   {
-    float dt = core::input.get_delta_time();
+    if (camera.enable_input)
+    {
+      float dt = core::input.get_delta_time();
 
-    auto look = camera.transform.get_look_vector();
-    auto up = camera.transform.get_up_vector();
-    auto right = camera.transform.get_right_vector();
-    int speed = 2;
+      auto look = camera.transform.get_look_vector();
+      auto up = camera.transform.get_up_vector();
+      auto right = camera.transform.get_right_vector();
+      int speed = 2;
 
-    if (core::input.get_key(core::Input::KeyCode::Z))
-      camera.transform += look * speed * dt;
-    if (core::input.get_key(core::Input::KeyCode::Q))
-      camera.transform += -right * speed * dt;
-    if (core::input.get_key(core::Input::KeyCode::S))
-      camera.transform += -look * speed * dt;
-    if (core::input.get_key(core::Input::KeyCode::D))
-      camera.transform += right * speed * dt;
-    if (core::input.get_key(core::Input::KeyCode::A))
-      camera.transform += -up * speed * dt;
-    if (core::input.get_key(core::Input::KeyCode::E))
-      camera.transform += up * speed * dt;
+      if (core::input.get_key(core::Input::KeyCode::Z))
+        camera.transform += look * speed * dt;
+      if (core::input.get_key(core::Input::KeyCode::Q))
+        camera.transform += -right * speed * dt;
+      if (core::input.get_key(core::Input::KeyCode::S))
+        camera.transform += -look * speed * dt;
+      if (core::input.get_key(core::Input::KeyCode::D))
+        camera.transform += right * speed * dt;
+      if (core::input.get_key(core::Input::KeyCode::A))
+        camera.transform += -up * speed * dt;
+      if (core::input.get_key(core::Input::KeyCode::E))
+        camera.transform += up * speed * dt;
+    }
 
     if (camera.subject)
     {
@@ -46,7 +49,7 @@ namespace render
     }
 
     view_ = camera.compute_view();
-    projection_ = camera.compute_projection(800, 600);
+    projection_ = camera.compute_projection(width, height);
   }
 
   void Renderer::operator()(scene::Scene& scene)

@@ -28,7 +28,7 @@ namespace math
   matrix4 matrix4::lookAt(const vector3& eye, const vector3& target)
   {
     vector3 f = (target - eye).normalize();
-    vector3 up = vector3(0, 1, 0); // TODO
+    vector3 up = abs(f.y) == 1 ? vector3(0, 0, 1) : vector3(0, 1, 0);
 
     vector3 s = f.cross(up);
     vector3 u = s.cross(f);
