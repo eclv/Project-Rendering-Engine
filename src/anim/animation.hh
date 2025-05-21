@@ -14,7 +14,7 @@ namespace anim
               std::list<std::tuple<int, math::matrix4>> event);
     void Start();
     math::matrix4 Update();
-    void Set_time();
+    math::matrix4 Set_time(float t);
     bool start;
     Interpolation interpolation;
 

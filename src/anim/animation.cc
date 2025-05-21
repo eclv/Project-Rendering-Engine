@@ -69,4 +69,38 @@ namespace anim
     return res;
   }
 
+  math::matrix4 Animation::Set_time(float t)
+  {
+    if (t == 0)
+    {
+      return std::get<1>(*event.begin());
+    }
+    bool end = true;
+    math::matrix4 back_mat;
+    math::matrix4 now_mat;
+    float durate;
+    for(auto it = event.begin(); it != event.end(); it++)
+    {
+      durate = std::get<0>(*it);
+      if (t - std::get<0>(*it) <= 0)
+      {
+        now_mat = std::get<1>(*it);
+        end = false;
+        break;
+      }
+      t -= std::get<0>(*it);
+      back_mat = std::get<1>(*it);
+    }
+
+    if (end)
+    {
+      return back_mat;
+    }
+    else
+    {
+      interpolation = Interpolation(back_mat, now_mat, durate);
+      return interpolation.Update(t);
+    }
+  }
+
 } // namespace name
