@@ -74,20 +74,18 @@ namespace render
       context.model = mesh.transform.get_matrix() * matrix4(data);
       context.directional_lights = directionalLights_;
 
-      mesh.material->apply(context);
+      if (!mesh.wireframe)
+        mesh.material->apply(context);
 
-      // context.ebo_id = mesh.get_edges_ebo_id();
-      // context.elements_count = mesh.get_edges_count();
-      // context.mode = GL_LINES;
-      // context.model = mesh.transform.get_matrix();
+      context.ebo_id = mesh.get_edges_ebo_id();
+      context.elements_count = mesh.get_edges_count();
+      context.mode = GL_LINES;
+      context.model = mesh.transform.get_matrix();
 
-      // static auto mat = gfx::UniformMaterial(color3(0, 0, 0));
-      // static bool wireframe = false;
+      static auto mat = gfx::UniformMaterial(color3(1, 1, 1));
 
-      // ImGui::Checkbox("Wireframe", &wireframe);
-
-      // if (wireframe)
-      // mat.apply(context);
+      if (mesh.wireframe)
+        mat.apply(context);
     }
 
     Visitor::operator()(mesh);

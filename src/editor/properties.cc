@@ -59,9 +59,11 @@ namespace editor
     {
       event = { std::make_tuple(0, mesh.transform.matrix),
                 std::make_tuple(
-                    5, types::Transform(vector3(), vector3(1, 1, 1)).matrix),
+                    1, types::Transform(vector3(0, 0.5f, 0), vector3(0, 1, 3)).matrix),
                 std::make_tuple(
-                    10, types::Transform(vector3(), vector3(0, 1, 0)).matrix) };
+                    1, types::Transform(vector3(1, 0.5f, -1), vector3(-2, -2, 2)).matrix),
+                    std::make_tuple(
+                      1, types::Transform(vector3(0, 0.5f, 0), vector3(0, 0.5f, 1)).matrix)};
       animat = anim::Animation(4, false, event);
     }
 
@@ -73,8 +75,7 @@ namespace editor
     ImGui::DragFloat3("Size", mesh.size.data(), 0.1f, 0.01f, 10.0f);
     ImGui::ColorEdit3("Color", mesh.material->color.data());
 
-    mesh.transform += -mesh.transform.get_position();
-    mesh.transform += pos;
+
 
     rot = rot - mesh.transform.get_euler_angles();
 
@@ -83,7 +84,6 @@ namespace editor
     auto z = matrix4::rotate(rot.z * M_PI / 180.0f, vector3(0, 0, 1));
     auto tr = matrix4::translate(pos - mesh.transform.get_position());
 
-    mesh.transform = Transform(mesh.transform.matrix * tr * x * y * z);
 
     if (ImGui::Button("Play") && !t_button)
     {
@@ -110,11 +110,18 @@ namespace editor
         mesh.transform = types::Transform(t);
       }
     }
-    if (ImGui::SliderFloat("t", &a, 0.0f, 15.0f) && !has_started && t_button)
+    if (ImGui::SliderFloat("t", &a, 0.0f, 3.0f) && !has_started && t_button)
     {
       auto t = animat.Set_time(a);
       mesh.transform = types::Transform(t);
     }
+
+    ImGui::Checkbox("Wireframe", &mesh.wireframe);
+
+    // mesh.transform += -mesh.transform.get_position();
+    // mesh.transform += pos;
+
+    mesh.transform = Transform(mesh.transform.matrix * tr * x * y * z);
 
     // mesh.transform += -mesh.transform.get_position();
     // mesh.transform += pos;

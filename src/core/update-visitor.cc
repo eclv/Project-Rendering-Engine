@@ -1,7 +1,9 @@
 #include <algorithm>
 #include <cmath>
+#include <string>
 
 #include <anim/animation.hh>
+#include <core/engine.hh>
 #include <core/input.hh>
 #include <core/update-visitor.hh>
 #include <math/matrix4.hh>
@@ -49,16 +51,16 @@ namespace core
 
       if (core::input.mouse_locked)
       {
-        camera.transform =
-            Transform(camera.transform.get_position()
-                          + camera.transform.get_right_vector()
-                              * (std::clamp(-core::input.mouse_motion.x / 100.0f,
-                                            -100.0f, 100.0f))
-                          + camera.transform.get_up_vector()
-                              * (std::clamp(core::input.mouse_motion.y / 100.0f,
-                                            -100.0f, 100.0f)),
-                      camera.transform.get_position()
-                          + camera.transform.get_look_vector() * 2.5f);
+        camera.transform = Transform(
+            camera.transform.get_position()
+                + camera.transform.get_right_vector()
+                    * (std::clamp(-core::input.mouse_motion.x / 100.0f, -100.0f,
+                                  100.0f))
+                + camera.transform.get_up_vector()
+                    * (std::clamp(core::input.mouse_motion.y / 100.0f, -100.0f,
+                                  100.0f)),
+            camera.transform.get_position()
+                + camera.transform.get_look_vector() * 2.5f);
         // std::cout << core::input.mouse_motion << "\n";
       }
     }
@@ -84,7 +86,39 @@ namespace core
 
   void UpdateVisitor::operator()(scene::Mesh& mesh)
   {
-    // float dt = core::input.get_delta_time();
+    float dt = core::input.get_delta_time();
+    int id = core::engine.current_scene;
+
+    if (id == 2)
+    {
+      auto rot = matrix4::rotate(60.0f * dt * M_PI / 180.0f, vector3(0, 1, 0));
+      if (mesh.name == std::string("RedCube"))
+        mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+    }
+    else if (id == 3)
+    {
+      auto rot = matrix4::rotate(60.0f * dt * M_PI / 180.0f, vector3(0, 1, 0));
+      if (mesh.name == std::string("RedCube"))
+        mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+
+      rot = matrix4::rotate(-60.0f * dt * M_PI / 180.0f, vector3(1, 0, 0));
+      if (mesh.name == std::string("WhiteCube"))
+        mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+    }
+    else if (id == 4 || id == 8)
+    {
+      auto rot = matrix4::rotate(60.0f * dt * M_PI / 180.0f, vector3(0, 1, 0));
+      if (mesh.name == std::string("RedCube"))
+        mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+
+      rot = matrix4::rotate(-60.0f * dt * M_PI / 180.0f, vector3(1, 0, 0));
+      if (mesh.name == std::string("WhiteCube"))
+        mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+
+      rot = matrix4::rotate(-60.0f * dt * M_PI / 180.0f, vector3(0, 1, 0));
+      if (mesh.name == std::string("BlueCube"))
+        mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+    }
 
     // static int b = 0;
 

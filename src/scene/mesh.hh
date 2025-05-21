@@ -21,7 +21,8 @@ namespace scene
   class Mesh : public Object
   {
   public:
-    Mesh(const std::string& name, std::vector<Vertex> vertices, std::vector<u32> triangles);
+    Mesh(const std::string& name, std::vector<Vertex> vertices,
+         std::vector<u32> triangles);
     Mesh(const std::string& name, const std::string& filename);
 
     virtual ~Mesh();
@@ -37,6 +38,8 @@ namespace scene
 
     math::vector3 size;
     std::shared_ptr<gfx::Material> material;
+
+    bool wireframe = false;
 
   private:
     int triangles_count_;

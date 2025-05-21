@@ -21,6 +21,21 @@ void init_scene(Scene& scene, int id)
   auto blue = std::make_shared<gfx::PhongMaterial>(color3(0.2f, 0.3f, 0.8f));
   auto black = std::make_shared<gfx::PhongMaterial>(color3(0.1f, 0.1f, 0.1f));
 
+  auto neon = std::make_shared<gfx::UniformMaterial>(color3(1, 1, 1));
+  auto emerald = std::make_shared<gfx::PhongMaterial>(color3(0.1f, 1.0f, 0.1f));
+  emerald->diffuse_ = 0;
+  emerald->ambient_ = color3(1, 0, 0);
+
+  auto brown = std::make_shared<gfx::UniformMaterial>(
+      color3(82.0f / 255.0f, 42.0f / 255.0f, 0.0f / 255.0f));
+
+  auto violet = std::make_shared<gfx::PhongMaterial>(
+      color3(100.0f / 255.0f, 0.0f / 255.0f, 255.0f / 255.0f));
+  violet->ambient_ = color3();
+
+  auto pink = std::make_shared<gfx::UniformMaterial>(
+      color3(255.0f / 255.0f, 192.0f / 255.0f, 203.0f / 255.0f));
+
   DirectionalLight* dir = new DirectionalLight("DirectionnalLight");
   dir->direction = vector3(-0.2f, 1.0f, 0.5f);
   dir->color = math::color3(1.0f, 1.0f, 0.9f);
@@ -46,7 +61,7 @@ void init_scene(Scene& scene, int id)
     blue1->material = blue;
     blue1->set_parent(&scene);
   }
-  else if (id == 1)
+  else if (id == 1 || id == 2 || id == 3)
   {
     Mesh* red1 = new Cube("RedCube");
     red1->transform = types::Transform(matrix4::translate(vector3(0, 0.5f, 0)));
@@ -58,26 +73,135 @@ void init_scene(Scene& scene, int id)
         types::Transform(matrix4::translate(vector3(1, 0.5f, 0)));
     white1->set_parent(red1);
   }
-  else if (id == 2)
+  else if (id == 4)
   {
-    Mesh* suzanne = new Mesh("RedCube", "suzanne.obj");
-    suzanne->transform = types::Transform(matrix4::translate(vector3(0, 0.5f, 0)));
+    Mesh* red1 = new Cube("RedCube");
+    red1->transform = types::Transform(matrix4::translate(vector3(0, 0.5f, 0)));
+    red1->material = red;
+    red1->set_parent(&scene);
+
+    Mesh* white1 = new Cube("WhiteCube");
+    white1->transform =
+        types::Transform(matrix4::translate(vector3(1, 0.5f, 0)));
+    white1->set_parent(red1);
+
+    Mesh* blue1 = new Cube("BlueCube");
+    blue1->transform =
+        types::Transform(matrix4::translate(vector3(1, 1.5f, 0)));
+    blue1->material = blue;
+    blue1->set_parent(white1);
+  }
+  else if (id == 5)
+  {
+    Mesh* blue1 = new Cube("BlueCube");
+    blue1->transform =
+        types::Transform(matrix4::translate(vector3(0, 0.5f, 0)));
+    blue1->material = blue;
+    blue1->set_parent(&scene);
+  }
+  else if (id == 6)
+  {
+    Mesh* suzanne = new Mesh("Suzanne", "suzanne.obj");
+    suzanne->transform =
+        types::Transform(matrix4::translate(vector3(0, 0.5f, 0)));
     suzanne->material = red;
     suzanne->set_parent(&scene);
+
+    Mesh* torus = new Mesh("Torus", "torus.obj");
+    torus->transform =
+        types::Transform(matrix4::translate(vector3(3, 0.5f, -1.1f)));
+    torus->material = blue;
+    torus->set_parent(&scene);
+  }
+  else if (id == 7)
+  {
+    Mesh* emerald1 = new Mesh("Emerald", "sphere.obj");
+    emerald1->transform =
+        types::Transform(matrix4::translate(vector3(-1.2f, 2, 1.2f)));
+    emerald1->material = emerald;
+    emerald1->set_parent(&scene);
+
+    Mesh* white1 = new Mesh("Neon", "sphere.obj");
+    white1->transform = types::Transform(matrix4::translate(vector3(0, 2, 0)));
+    white1->material = neon;
+    white1->set_parent(&scene);
+
+    Mesh* white2 = new Mesh("Neon2", "sphere.obj");
+    white2->transform =
+        types::Transform(matrix4::translate(vector3(-0.1f, 3.6f, 0.1f)));
+    white2->material = neon;
+    white2->set_parent(&scene);
+
+    Mesh* yellow1 = new Mesh("Yellow", "sphere.obj");
+    yellow1->transform =
+        types::Transform(matrix4::translate(vector3(1.2f, 2, -1.2f)));
+    yellow1->material = yellow;
+    yellow1->set_parent(&scene);
+
+    Mesh* brown1 = new Mesh("Brown", "sphere.obj");
+    brown1->transform =
+        types::Transform(matrix4::translate(vector3(-1.2f, 0.5f, 1.2f)));
+    brown1->material = brown;
+    brown1->set_parent(&scene);
+
+    Mesh* violet1 = new Mesh("Violet", "sphere.obj");
+    violet1->transform =
+        types::Transform(matrix4::translate(vector3(0, 0.5f, 0)));
+    violet1->material = violet;
+    violet1->set_parent(&scene);
+
+    Mesh* pink1 = new Mesh("Pink", "sphere.obj");
+    pink1->transform =
+        types::Transform(matrix4::translate(vector3(1.2f, 0.5f, -1.2f)));
+    pink1->material = pink;
+    pink1->set_parent(&scene);
+  }
+  else if (id == 8)
+  {
+    Mesh* red1 = new Cube("RedCube");
+    red1->transform = types::Transform(matrix4::translate(vector3(0, 0.5f, 0)));
+    red1->material = red;
+    red1->set_parent(&scene);
+
+    Mesh* white1 = new Cube("WhiteCube");
+    white1->transform =
+        types::Transform(matrix4::translate(vector3(1, 0.5f, 0)));
+    white1->set_parent(red1);
+
+    Mesh* blue1 = new Cube("BlueCube");
+    blue1->transform =
+        types::Transform(matrix4::translate(vector3(1, 1.5f, 0)));
+    blue1->material = blue;
+    blue1->set_parent(white1);
+
+    Camera* camera2 = make_camera("Cam2", 70);
+    camera2->transform = types::Transform(vector3(2, 2, 2), vector3());
+    camera2->set_parent(red1);
+
+    Camera* camera3 = make_camera("Cam3", 70);
+    camera3->transform = types::Transform(vector3(2, 2, 2), vector3());
+    camera3->set_parent(white1);
+
+    Camera* camera4 = make_camera("Cam3", 70);
+    camera4->transform = types::Transform(vector3(2, 2, 2), vector3());
+    camera4->set_parent(blue1);
+
+    scene.add_frame(camera2);
+    scene.add_frame(camera3);
+    scene.add_frame(camera4);
   }
   // else if (id == 2)
   // {
   //   Mesh* red1 = new Cube("RedCube");
-  //   red1->transform = types::Transform(matrix4::translate(vector3(0, 0.5f, 0)));
-  //   red1->material = red;
-  //   red1->set_parent(&scene);
+  //   red1->transform = types::Transform(matrix4::translate(vector3(0, 0.5f,
+  //   0))); red1->material = red; red1->set_parent(&scene);
 
   //   Mesh* white1 = new Cube("WhiteCube");
   //   white1->transform =
   //       types::Transform(matrix4::translate(vector3(1, 0.5f, 0)));
   //   white1->set_parent(red1);
   // }
-  else if (id == 999)
+  else if (id == 9)
   {
     Mesh* red1 = new Cube("RedCube");
     red1->transform = types::Transform(matrix4::translate(vector3(1, 0.5f, 0)));

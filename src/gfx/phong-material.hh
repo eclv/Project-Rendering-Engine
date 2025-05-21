@@ -14,10 +14,10 @@ namespace gfx
 
     void apply(const RenderContext& context) const override;
 
-  private:
     math::color3 ambient_;
-
     float diffuse_ = 1.0f;
+
+  private:
     float specular_ = 1.0f;
     float shininess_ = 50.0f;
   };
