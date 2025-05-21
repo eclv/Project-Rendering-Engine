@@ -1,14 +1,13 @@
 #include <algorithm>
 #include <cmath>
 
+#include <anim/animation.hh>
 #include <core/input.hh>
 #include <core/update-visitor.hh>
 #include <math/matrix4.hh>
 #include <math/vector3.hh>
 #include <scene/camera.hh>
 #include <scene/mesh.hh>
-#include <core/update-visitor.hh>
-#include <anim/animation.hh>
 
 using namespace math;
 using namespace types;
@@ -50,17 +49,16 @@ namespace core
 
       if (core::input.mouse_locked)
       {
-        camera.transform = Transform(
-            camera.transform.get_position()
-                + camera.transform.get_right_vector()
-                    * (std::clamp(-core::input.mouse_motion.x / 60.0f, -100.0f,
-                                  100.0f))
-            // + camera.transform.get_up_vector()
-            // * (std::clamp(core::input.mouse_motion.y, -1000.0f, 1000.0f)
-            //    / 60.0f)
-            ,
-            camera.transform.get_position()
-                + camera.transform.get_look_vector() * 2.5f);
+        camera.transform =
+            Transform(camera.transform.get_position()
+                          + camera.transform.get_right_vector()
+                              * (std::clamp(-core::input.mouse_motion.x / 100.0f,
+                                            -100.0f, 100.0f))
+                          + camera.transform.get_up_vector()
+                              * (std::clamp(core::input.mouse_motion.y / 100.0f,
+                                            -100.0f, 100.0f)),
+                      camera.transform.get_position()
+                          + camera.transform.get_look_vector() * 2.5f);
         // std::cout << core::input.mouse_motion << "\n";
       }
     }
@@ -115,23 +113,23 @@ namespace core
 
     // b = (b + 1) % 3;
 
-    //b = (b + 1) % 3;
-    // static std::list<std::tuple<int, math::matrix4>> event
-    // {
-    //   std::make_tuple(0, mesh.transform.matrix),
-    //   std::make_tuple(2, Transform(vector3(), vector3(1,1,1)).matrix),
-    //   std::make_tuple(2, Transform(vector3(), vector3(0,1,0)).matrix)
-    // };
-    // static anim::Animation animat(10, true, event);
-    // static bool tmp = false;
-    // if (animat.start == false && tmp == false)
-    // {
-    //   animat.Start();
-    //   tmp = true;
-    // }
-    // auto t = animat.Update();
-    
+    // b = (b + 1) % 3;
+    //  static std::list<std::tuple<int, math::matrix4>> event
+    //  {
+    //    std::make_tuple(0, mesh.transform.matrix),
+    //    std::make_tuple(2, Transform(vector3(), vector3(1,1,1)).matrix),
+    //    std::make_tuple(2, Transform(vector3(), vector3(0,1,0)).matrix)
+    //  };
+    //  static anim::Animation animat(10, true, event);
+    //  static bool tmp = false;
+    //  if (animat.start == false && tmp == false)
+    //  {
+    //    animat.Start();
+    //    tmp = true;
+    //  }
+    //  auto t = animat.Update();
+
     // mesh.transform.matrix = t;
     Visitor::operator()(mesh);
   }
-} // namespace core;
+} // namespace core

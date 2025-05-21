@@ -1,12 +1,9 @@
+#include <cmath>
 #include <list>
 
 #include <imgui.h>
 
 #include <anim/animation.hh>
-#include <cmath>
-
-#include <imgui.h>
-
 #include <core/task-scheduler.hh>
 #include <editor/properties.hh>
 #include <gfx/material.hh>
@@ -15,7 +12,7 @@
 #include <scene/directional-light.hh>
 #include <scene/mesh.hh>
 #include <types/transform.hh>
-#include <cmath>
+#include <core/engine.hh>
 
 using namespace types;
 using namespace math;
@@ -34,7 +31,7 @@ namespace editor
     ImGui::DragFloat3("Position", pos.data(), 0.01f);
     ImGui::DragFloat("FOV", &camera.field_of_view, 1, 10.0f, 270.0f);
     if (ImGui::Button("Subject"))
-      core::TaskScheduler::instance().printer_.subject = &camera;
+      core::engine.get_scene().p.subject = &camera;
 
     camera.transform += -camera.transform.get_position();
     camera.transform += pos;
@@ -55,7 +52,8 @@ namespace editor
     static bool has_started = false;
     static bool t_button = false;
     static std::list<std::tuple<int, math::matrix4>> event;
-    static anim::Animation animat(0, false, event); 
+    static anim::Animation animat(0, false, event);
+    static float a = 0.0f;
 
     if (!has_started && !t_button)
     {
@@ -65,13 +63,6 @@ namespace editor
                 std::make_tuple(
                     10, types::Transform(vector3(), vector3(0, 1, 0)).matrix) };
       animat = anim::Animation(4, false, event);
-    }
-
-    static float a = 0.0f;
-    if (ImGui::Button("Reset"))
-    {
-      mesh.transform.matrix = matrix4::identity();
-      mesh.size = vector3(1, 1, 1);
     }
 
     vector3 rot = mesh.transform.get_euler_angles();
@@ -84,6 +75,16 @@ namespace editor
 
     mesh.transform += -mesh.transform.get_position();
     mesh.transform += pos;
+
+    rot = rot - mesh.transform.get_euler_angles();
+
+    auto x = matrix4::rotate(rot.x * M_PI / 180.0f, vector3(1, 0, 0));
+    auto y = matrix4::rotate(rot.y * M_PI / 180.0f, vector3(0, 1, 0));
+    auto z = matrix4::rotate(rot.z * M_PI / 180.0f, vector3(0, 0, 1));
+    auto tr = matrix4::translate(pos - mesh.transform.get_position());
+
+    mesh.transform = Transform(mesh.transform.matrix * tr * x * y * z);
+
     if (ImGui::Button("Play") && !t_button)
     {
       has_started = true;
@@ -95,8 +96,10 @@ namespace editor
       auto t = animat.Update();
       mesh.transform = types::Transform(t);
     }
-    else
+    else if (!t_button)
     {
+      auto t = animat.Set_time(0);
+      mesh.transform = types::Transform(t);
       has_started = false;
     }
     if (ImGui::Checkbox("t mode", &t_button))
@@ -112,14 +115,7 @@ namespace editor
       auto t = animat.Set_time(a);
       mesh.transform = types::Transform(t);
     }
-    rot = rot - mesh.transform.get_euler_angles();
 
-    auto x = matrix4::rotate(rot.x * M_PI / 180.0f, vector3(1, 0, 0));
-    auto y = matrix4::rotate(rot.y * M_PI / 180.0f, vector3(0, 1, 0));
-    auto z = matrix4::rotate(rot.z * M_PI / 180.0f, vector3(0, 0, 1));
-    auto tr = matrix4::translate(pos - mesh.transform.get_position());
-
-    mesh.transform = Transform(mesh.transform.matrix * tr * x * y * z);
     // mesh.transform += -mesh.transform.get_position();
     // mesh.transform += pos;
   }

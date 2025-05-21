@@ -26,7 +26,8 @@ namespace scene
 
     ImGui::SetCursorPos(ImVec2(WIDTH_OFFSET + WIDTH_SIZE * depth_,
                                HEIGHT_OFFSET + HEIGHT_SIZE * size_++));
-    ImGui::Button(scene.name.data());
+    if (ImGui::Button(scene.name.data()))
+      current_ = &scene;
 
     depth_++;
     Visitor::operator()(scene);
@@ -55,7 +56,8 @@ namespace scene
   {
     ImGui::SetCursorPos(ImVec2(WIDTH_OFFSET + WIDTH_SIZE * depth_,
                                HEIGHT_OFFSET + HEIGHT_SIZE * size_++));
-    ImGui::Button(camera.name.data());
+    if (ImGui::Button(camera.name.data()))
+      current_ = &camera;
 
     depth_++;
     Visitor::operator()(camera);
@@ -66,7 +68,8 @@ namespace scene
   {
     ImGui::SetCursorPos(ImVec2(WIDTH_OFFSET + WIDTH_SIZE * depth_,
                                HEIGHT_OFFSET + HEIGHT_SIZE * size_++));
-    ImGui::Button(directionalLight.name.data());
+    if (ImGui::Button(directionalLight.name.data()))
+      current_ = &directionalLight;
 
     depth_++;
     Visitor::operator()(directionalLight);
@@ -77,7 +80,8 @@ namespace scene
   {
     ImGui::SetCursorPos(ImVec2(WIDTH_OFFSET + WIDTH_SIZE * depth_,
                                HEIGHT_OFFSET + HEIGHT_SIZE * size_++));
-    ImGui::Button(grid.name.data());
+    if (ImGui::Button(grid.name.data()))
+      current_ = &grid;
 
     depth_++;
     Visitor::operator()(grid);
@@ -89,7 +93,7 @@ namespace scene
     ImGui::SetCursorPos(ImVec2(WIDTH_OFFSET + WIDTH_SIZE * depth_,
                                HEIGHT_OFFSET + HEIGHT_SIZE * size_++));
     if (ImGui::Button(mesh.name.data()))
-    current_ = &mesh;
+      current_ = &mesh;
 
     depth_++;
     Visitor::operator()(mesh);
