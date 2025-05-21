@@ -3,6 +3,11 @@
 #include <imgui.h>
 
 #include <anim/animation.hh>
+#include <cmath>
+
+#include <imgui.h>
+
+#include <core/task-scheduler.hh>
 #include <editor/properties.hh>
 #include <gfx/material.hh>
 #include <math/vector3.hh>
@@ -12,6 +17,7 @@
 #include <types/transform.hh>
 #include <cmath>
 
+using namespace types;
 using namespace math;
 using namespace scene;
 
@@ -25,7 +31,10 @@ namespace editor
   void Properties::operator()(scene::Camera& camera)
   {
     vector3 pos = camera.transform.get_position();
-    ImGui::InputFloat3("Position", pos.data());
+    ImGui::DragFloat3("Position", pos.data(), 0.01f);
+    ImGui::DragFloat("FOV", &camera.field_of_view, 1, 10.0f, 270.0f);
+    if (ImGui::Button("Subject"))
+      core::TaskScheduler::instance().printer_.subject = &camera;
 
     camera.transform += -camera.transform.get_position();
     camera.transform += pos;
@@ -34,7 +43,9 @@ namespace editor
   void Properties::operator()(scene::DirectionalLight& directionalLight)
   {
     ImGui::ColorEdit3("LightColor", directionalLight.color.data());
-    ImGui::DragFloat3("LightDirection", directionalLight.direction.data());
+    ImGui::DragFloat3("LightDirection", directionalLight.direction.data(),
+                      0.1f);
+    directionalLight.direction = directionalLight.direction.normalize();
   }
 
   void Properties::operator()(scene::Grid& grid) {}
@@ -57,8 +68,18 @@ namespace editor
     }
 
     static float a = 0.0f;
+    if (ImGui::Button("Reset"))
+    {
+      mesh.transform.matrix = matrix4::identity();
+      mesh.size = vector3(1, 1, 1);
+    }
+
+    vector3 rot = mesh.transform.get_euler_angles();
     vector3 pos = mesh.transform.get_position();
-    ImGui::DragFloat3("Position", pos.data());
+
+    ImGui::DragFloat3("Position", pos.data(), 0.01f);
+    ImGui::DragFloat3("Rotation", rot.data(), 1.0f, -180.0f, 180.0f);
+    ImGui::DragFloat3("Size", mesh.size.data(), 0.1f, 0.01f, 10.0f);
     ImGui::ColorEdit3("Color", mesh.material->color.data());
 
     mesh.transform += -mesh.transform.get_position();
@@ -91,6 +112,16 @@ namespace editor
       auto t = animat.Set_time(a);
       mesh.transform = types::Transform(t);
     }
+    rot = rot - mesh.transform.get_euler_angles();
+
+    auto x = matrix4::rotate(rot.x * M_PI / 180.0f, vector3(1, 0, 0));
+    auto y = matrix4::rotate(rot.y * M_PI / 180.0f, vector3(0, 1, 0));
+    auto z = matrix4::rotate(rot.z * M_PI / 180.0f, vector3(0, 0, 1));
+    auto tr = matrix4::translate(pos - mesh.transform.get_position());
+
+    mesh.transform = Transform(mesh.transform.matrix * tr * x * y * z);
+    // mesh.transform += -mesh.transform.get_position();
+    // mesh.transform += pos;
   }
 
 } // namespace editor

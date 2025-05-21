@@ -2,13 +2,13 @@
 
 #include <imgui.h>
 
+#include <editor/properties.hh>
 #include <scene/camera.hh>
 #include <scene/directional-light.hh>
 #include <scene/grid.hh>
 #include <scene/mesh.hh>
 #include <scene/pretty-printer.hh>
 #include <scene/scene.hh>
-#include <editor/properties.hh>
 
 #define WIDTH_OFFSET 5
 #define WIDTH_SIZE 20
@@ -36,6 +36,16 @@ namespace scene
     {
       editor::Properties p;
       current_->accept(p);
+
+      Object* obj;
+      if (subject && subject != current_)
+      {
+        if ((obj = dynamic_cast<Object*>(current_)))
+          subject->subject = obj;
+        else
+          subject->subject = nullptr;
+        subject = nullptr;
+      }
     }
 
     ImGui::End();

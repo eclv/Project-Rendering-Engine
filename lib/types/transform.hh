@@ -21,6 +21,7 @@ namespace types
     const math::matrix4& get_matrix() const;
     void set_parent(Transform* parent);
 
+    math::vector3 get_euler_angles() const;
     math::vector3 get_position() const;
     math::vector3 get_look_vector() const;
     math::vector3 get_up_vector() const;

@@ -1,3 +1,4 @@
+#include <cmath>
 #include <cstring>
 
 #include <types/transform.hh>
@@ -64,6 +65,13 @@ namespace types
 
     if (parent_)
       parent_->children_.emplace(this);
+  }
+
+  vector3 Transform::get_euler_angles() const
+  {
+    return vector3(std::atan2(matrix[2][1], matrix[2][2]),
+                   std::asin(-matrix[2][0]),
+                   std::atan2(matrix[1][0], matrix[0][0]));
   }
 
   vector3 Transform::get_position() const

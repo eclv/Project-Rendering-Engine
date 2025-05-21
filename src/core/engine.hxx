@@ -6,5 +6,5 @@ namespace core
 
   inline SDL_GLContext Engine::get_context() const { return context_; }
 
-  inline scene::Scene& Engine::get_scene() { return scene_; }
+  inline scene::Scene& Engine::get_scene() { return *scenes_[current_scene]; }
 } // namespace core

@@ -53,13 +53,14 @@ namespace core
         camera.transform = Transform(
             camera.transform.get_position()
                 + camera.transform.get_right_vector()
-                    * (std::clamp(core::input.mouse_motion.x, -100.0f, 100.0f)
-                       / 1000.0f)
+                    * (std::clamp(-core::input.mouse_motion.x / 60.0f, -100.0f,
+                                  100.0f))
             // + camera.transform.get_up_vector()
-            // * (core::input.mouse_motion.y / 1000.0f)
+            // * (std::clamp(core::input.mouse_motion.y, -1000.0f, 1000.0f)
+            //    / 60.0f)
             ,
             camera.transform.get_position()
-                + camera.transform.get_look_vector() * 3);
+                + camera.transform.get_look_vector() * 2.5f);
         // std::cout << core::input.mouse_motion << "\n";
       }
     }
@@ -93,20 +94,23 @@ namespace core
 
     // if (b == 0)
     // {
-    //   auto rot = matrix4::rotate(60.0f * dt * M_PI / 180.0f, vector3(0, 1, 0));
+    //   auto rot = matrix4::rotate(60.0f * dt * M_PI / 180.0f, vector3(0, 1,
+    //   0));
 
     //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
     //   // mesh.transform += mesh.transform.get_look_vector() * 0.01f;
     // }
     // else if (b == 1)
     // {
-    //   auto rot = matrix4::rotate(60.0f * dt * M_PI / 180.0f, vector3(1, 0, 0));
-    //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+    //   auto rot = matrix4::rotate(60.0f * dt * M_PI / 180.0f, vector3(1, 0,
+    //   0)); mesh.transform = types::Transform(mesh.transform.get_matrix() *
+    //   rot);
     // }
     // else
     // {
-    //   auto rot = matrix4::rotate(-60.0f * dt * M_PI / 180.0f, vector3(0, 1, 0));
-    //   mesh.transform = types::Transform(mesh.transform.get_matrix() * rot);
+    //   auto rot = matrix4::rotate(-60.0f * dt * M_PI / 180.0f, vector3(0, 1,
+    //   0)); mesh.transform = types::Transform(mesh.transform.get_matrix() *
+    //   rot);
     // }
 
     // b = (b + 1) % 3;

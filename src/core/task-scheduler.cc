@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <string>
 
 #include <GL/glew.h>
@@ -8,10 +9,10 @@
 #include <core/engine.hh>
 #include <core/input.hh>
 #include <core/task-scheduler.hh>
+#include <core/update-visitor.hh>
 #include <render/renderer.hh>
 #include <scene/grid.hh>
 #include <scene/pretty-printer.hh>
-#include <core/update-visitor.hh>
 
 using namespace render;
 
@@ -61,8 +62,11 @@ namespace core
       updateVisitor(engine.get_scene());
     }
 
-    void render(std::vector<Frame> frames, scene::PrettyPrinter& p)
+    void render()
     {
+      std::vector<scene::Frame> frames = engine.get_scene().frames;
+      scene::PrettyPrinter& p = engine.get_scene().p;
+
       Engine& engine = Engine::instance();
       glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
@@ -79,8 +83,15 @@ namespace core
       ImGui::SetNextWindowSize(ImVec2(w, 30), ImGuiCond_Always);
       ImGui::Begin("Stats", nullptr,
                    ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize);
-      // ImGui::Text(std::string("FPS ").data());
       ImGui::Text("FPS %f", 1.0f / dt);
+      ImGui::SetCursorPos(ImVec2(w / 2 - 30, 5));
+      if (ImGui::Button("Prev"))
+        engine.current_scene =
+            std::clamp(engine.current_scene - 1, 0, engine.scene_count - 1);
+      ImGui::SetCursorPos(ImVec2(w / 2 + 30, 5));
+      if (ImGui::Button("Next"))
+        engine.current_scene =
+            std::clamp(engine.current_scene + 1, 0, engine.scene_count - 1);
       ImGui::End();
 
       int side = sqrt(frames.size());
@@ -165,44 +176,6 @@ namespace core
   {
     should_exit_ = process_input();
     update();
-    render(frames_, printer_);
-  }
-
-  int TaskScheduler::add_frame(scene::Camera* camera)
-  {
-    Frame frame;
-    frame.width = 700;
-    frame.height = 500;
-    frame.camera = camera;
-
-    glGenFramebuffers(1, &frame.fbo_id);
-    glBindFramebuffer(GL_FRAMEBUFFER, frame.fbo_id);
-
-    glGenTextures(1, &frame.texture_id);
-    glBindTexture(GL_TEXTURE_2D, frame.texture_id);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, frame.width, frame.height, 0, GL_RGB,
-                 GL_UNSIGNED_BYTE, NULL);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
-                           frame.texture_id, 0);
-
-    glGenRenderbuffers(1, &frame.rbo_id);
-    glBindRenderbuffer(GL_RENDERBUFFER, frame.rbo_id);
-    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, frame.width,
-                          frame.height);
-    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT,
-                              GL_RENDERBUFFER, frame.rbo_id);
-
-    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
-      std::cout << "ERROR::FRAMEBUFFER:: Framebuffer is not complete!\n";
-
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
-    glBindTexture(GL_TEXTURE_2D, 0);
-    glBindRenderbuffer(GL_RENDERBUFFER, 0);
-
-    frames_.push_back(frame);
-
-    return frames_.size() - 1;
+    render();
   }
 } // namespace core

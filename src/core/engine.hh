@@ -6,7 +6,7 @@
 
 namespace core
 {
-  using SceneInitializer = void (*)(scene::Scene&);
+  using SceneInitializer = void (*)(scene::Scene&, int);
 
   class Engine
   {
@@ -30,7 +30,7 @@ namespace core
     /// @param height
     /// @return `true` if the engine was successfully initialized.
     bool initialize(const char* title, int width, int height,
-                    SceneInitializer init);
+                    SceneInitializer init, int count);
 
     /// @brief Start the main loop of the engine.
     void run();
@@ -41,6 +41,9 @@ namespace core
     SDL_Window* get_window() const;
     SDL_GLContext get_context() const;
     scene::Scene& get_scene();
+
+    int current_scene;
+    int scene_count;
 
   private:
     /// @brief The SDL window and OpenGL context.
@@ -53,7 +56,7 @@ namespace core
     // TODO: Support multiple scenes by replacing this scene with a list and
     // handling scene switching.
     /// @brief The scene to render.
-    scene::Scene scene_;
+    std::vector<scene::Scene*> scenes_;
   };
 
   extern Engine& engine;

@@ -4,12 +4,27 @@
 #include <set>
 #include <vector>
 
+#include <GL/glew.h>
+
 #include <scene/camera.hh>
-#include <scene/instance.hh>
 #include <scene/directional-light.hh>
+#include <scene/instance.hh>
+#include <scene/pretty-printer.hh>
 
 namespace scene
 {
+  struct Frame
+  {
+    GLuint fbo_id;
+    GLuint texture_id;
+    GLuint rbo_id;
+
+    int width;
+    int height;
+
+    Camera* camera;
+  };
+
   /// @brief Represents the root of a scene graph.
   ///
   /// A Scene acts as the container for all top-level instances and is
@@ -33,11 +48,16 @@ namespace scene
 
     void set_current_camera(Camera* camera);
     const Camera* get_current_camera() const;
+    int add_frame(Camera* camera);
 
     std::vector<DirectionalLight*> directionalLights;
 
     /// @brief The camera used to render the scene.
     Camera* current_camera = nullptr;
+
+    int current_frame;
+    std::vector<Frame> frames;
+    PrettyPrinter p;
   };
 } // namespace scene
 

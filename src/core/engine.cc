@@ -136,7 +136,7 @@ namespace core
   }
 
   bool Engine::initialize(const char* title, int width, int height,
-                          SceneInitializer init)
+                          SceneInitializer init, int count)
   {
     try
     {
@@ -160,7 +160,15 @@ namespace core
       SDL_GL_SetSwapInterval(0);
 
       // TODO: Use argc and argv to create the scene.
-      init(scene_);
+      for (int i = 0; i < count; i++)
+      {
+        scene::Scene* scene = new scene::Scene();
+        init(*scene, i);
+        scenes_.push_back(scene);
+      }
+
+      current_scene = 0;
+      scene_count = count;
 
       return true;
     }

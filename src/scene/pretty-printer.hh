@@ -13,6 +13,9 @@ namespace scene
     void operator()(Grid& grid);
     void operator()(Mesh& mesh);
 
+
+    Camera* subject = nullptr;
+
   private:
     Instance* current_ = nullptr;
     int depth_;
