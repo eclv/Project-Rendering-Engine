@@ -84,6 +84,10 @@ namespace core
       ImGui::Begin("Stats", nullptr,
                    ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize);
       ImGui::Text("FPS %f", 1.0f / dt);
+      ImGui::SetCursorPos(ImVec2(120, 5));
+      ImGui::PushItemWidth(100);
+      ImGui::DragInt("Frame time", reinterpret_cast<int*>(&engine.frame_time_), 1, 0, 1000);
+      ImGui::PopItemWidth();
       ImGui::SetCursorPos(ImVec2(w / 2 - 30, 5));
       if (ImGui::Button("Prev"))
         engine.current_scene =

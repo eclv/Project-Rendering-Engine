@@ -98,20 +98,53 @@ void init_scene(Scene& scene, int id)
         types::Transform(matrix4::translate(vector3(0, 0.5f, 0)));
     blue1->material = blue;
     blue1->set_parent(&scene);
+
+    Mesh* red1 = new Cube("RedCube");
+    red1->transform =
+        types::Transform(matrix4::translate(vector3(0, 1.6f, 0)));
+    red1->material = red;
+    red1->set_parent(blue1);
+
+    // camera1->subject = blue1;
   }
   else if (id == 6)
   {
     Mesh* suzanne = new Mesh("Suzanne", "suzanne.obj");
     suzanne->transform =
-        types::Transform(matrix4::translate(vector3(0, 0.5f, 0)));
+        types::Transform(matrix4::translate(vector3(-1.1f, 0.5f, 1.1f)));
     suzanne->material = red;
     suzanne->set_parent(&scene);
 
     Mesh* torus = new Mesh("Torus", "torus.obj");
     torus->transform =
-        types::Transform(matrix4::translate(vector3(3, 0.5f, -1.1f)));
+        types::Transform(matrix4::translate(vector3(1.1f, 0.5f, -1.1f)));
     torus->material = blue;
     torus->set_parent(&scene);
+
+    auto brown2 = std::make_shared<gfx::PhongMaterial>(
+      color3(82.0f / 255.0f, 42.0f / 255.0f, 0.0f / 255.0f));
+
+    Mesh* cylinder1 = new Mesh("Cylinder", "cylinder.obj");
+    cylinder1->transform =
+        types::Transform(matrix4::translate(vector3(-0.4f, 0.0f, -0.4f)));
+    cylinder1->size = vector3(0.5f, 2, 0.5f);
+    cylinder1->material = brown2;
+    cylinder1->set_parent(&scene);
+
+    emerald->ambient_ = math::color3(0.3f, 0.3f, 0.3f);
+
+    Mesh* cone1 = new Mesh("Cone", "cone.obj");
+    cone1->transform =
+        types::Transform(matrix4::translate(vector3(-0.4f, 1.5f, -0.4f)));
+    cone1->size = vector3(0.5f, 1, 0.5f);
+    cone1->material = emerald;
+    cone1->set_parent(cylinder1);
+
+    Mesh* cone2 = new Mesh("Cone2", "cone.obj");
+    cone2->transform =
+        types::Transform(matrix4::translate(vector3(-0.4f, 1.0f, -0.4f)));
+    cone2->material = emerald;
+    cone2->set_parent(cylinder1);
   }
   else if (id == 7)
   {
@@ -182,7 +215,7 @@ void init_scene(Scene& scene, int id)
     camera3->transform = types::Transform(vector3(2, 2, 2), vector3());
     camera3->set_parent(white1);
 
-    Camera* camera4 = make_camera("Cam3", 70);
+    Camera* camera4 = make_camera("Cam4", 70);
     camera4->transform = types::Transform(vector3(2, 2, 2), vector3());
     camera4->set_parent(blue1);
 

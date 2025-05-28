@@ -82,10 +82,10 @@ namespace render
       context.mode = GL_LINES;
       context.model = mesh.transform.get_matrix();
 
-      static auto mat = gfx::UniformMaterial(color3(1, 1, 1));
+      // auto mat = gfx::UniformMaterial(mesh.);
 
       if (mesh.wireframe)
-        mat.apply(context);
+        mesh.material->apply(context);
     }
 
     Visitor::operator()(mesh);

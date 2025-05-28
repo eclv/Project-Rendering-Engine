@@ -45,13 +45,13 @@ namespace core
     int current_scene;
     int scene_count;
 
+    /// @brief Frame cap duration in milliseconds (e.g., 16 for ~60 FPS).
+    Uint64 frame_time_;
+
   private:
     /// @brief The SDL window and OpenGL context.
     SDL_Window* window_;
     SDL_GLContext context_;
-
-    /// @brief Frame cap duration in milliseconds (e.g., 16 for ~60 FPS).
-    Uint64 frame_time_;
 
     // TODO: Support multiple scenes by replacing this scene with a list and
     // handling scene switching.
